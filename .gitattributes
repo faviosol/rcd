@@ -1,0 +1,3 @@
+trabajo-final-redes/configuracion/servidor/**/*.sh text eol=lf
+trabajo-final-redes/configuracion/servidor/**/*.yaml text eol=lf
+trabajo-final-redes/configuracion/servidor/**/*.conf text eol=lf
