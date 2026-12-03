@@ -16,6 +16,8 @@ services:
         read_only: true
         bind:
           create_host_path: false
+      - ./httpd.conf:/usr/local/apache2/conf/httpd.conf:ro
+
   apache2:
     <<: *apache
     ports:
@@ -27,6 +29,8 @@ services:
         read_only: true
         bind:
           create_host_path: false
+      - ./httpd.conf:/usr/local/apache2/conf/httpd.conf:ro
+
   apache3:
     <<: *apache
     ports:
@@ -38,3 +42,4 @@ services:
         read_only: true
         bind:
           create_host_path: false
+      - ./httpd.conf:/usr/local/apache2/conf/httpd.conf:ro

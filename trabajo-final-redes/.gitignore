@@ -1,0 +1,12 @@
+# Material privado del laboratorio: nunca debe incorporarse a Git.
+*.key
+*.p12
+*.pfx
+*.jks
+.ssh/
+authorized_keys
+id_rsa
+id_ed25519
+.env
+.env.*
+__pycache__/
