@@ -1,6 +1,22 @@
 #!/usr/bin/env bash
-# Ejecutar solo en Ubuntu y después de autorizar la instalación.
+# Instala dependencias solo tras autorización explícita; no configura hardening sensible.
 set -euo pipefail
+usage() {
+    echo 'Uso: sudo bash scripts/instalar-dependencias.sh --aplicar'
+    echo 'Sin --aplicar no se modifica el sistema. --help y --ayuda muestran esta información.'
+    echo 'Instala Docker, Nginx, OpenSSL y UFW; puede iniciar servicios. Revise antes puertos y consola.'
+    echo 'No ejecuta apt upgrade, no configura UFW/SSH/Netplan, no genera certificados ni modifica sudoers.'
+}
+apply=false
+if (($# == 0)); then usage; exit 0; fi
+while (($#)); do
+    case "$1" in
+        --help|--ayuda) usage; exit 0 ;;
+        --aplicar) apply=true; shift ;;
+        *) echo "Opción desconocida: $1" >&2; exit 2 ;;
+    esac
+done
+[[ $apply == true ]] || { echo 'Se requiere --aplicar para instalar dependencias.' >&2; exit 2; }
 [[ $EUID -eq 0 ]] || { echo 'Ejecute con sudo bash.' >&2; exit 1; }
 source /etc/os-release
 [[ $ID == ubuntu ]] || { echo 'Se requiere Ubuntu.' >&2; exit 1; }
@@ -16,7 +32,7 @@ for package in docker.io docker-compose docker-compose-v2 podman-docker containe
     fi
 done
 apt-get update
-apt-get install -y ca-certificates curl nginx
+apt-get install -y ca-certificates curl nginx openssl ufw iproute2
 if [[ ! -e /etc/apt/sources.list.d/docker.sources && ! -e /etc/apt/sources.list.d/docker.list ]]; then
     install -d -m 0755 /etc/apt/keyrings
     curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
