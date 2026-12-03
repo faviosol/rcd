@@ -1,0 +1,40 @@
+name: rcd-http
+
+x-apache: &apache
+  image: httpd:2.4.71@sha256:eef26a140e2817b6d9fa9b9eba883eb79b5a40032ca988503c8f7e40f90d0959
+  restart: unless-stopped
+
+services:
+  apache1:
+    <<: *apache
+    ports:
+      - "127.0.0.1:8081:80"
+    volumes:
+      - type: bind
+        source: ./sitios/apache1
+        target: /usr/local/apache2/htdocs
+        read_only: true
+        bind:
+          create_host_path: false
+  apache2:
+    <<: *apache
+    ports:
+      - "127.0.0.1:8082:80"
+    volumes:
+      - type: bind
+        source: ./sitios/apache2
+        target: /usr/local/apache2/htdocs
+        read_only: true
+        bind:
+          create_host_path: false
+  apache3:
+    <<: *apache
+    ports:
+      - "127.0.0.1:8083:80"
+    volumes:
+      - type: bind
+        source: ./sitios/apache3
+        target: /usr/local/apache2/htdocs
+        read_only: true
+        bind:
+          create_host_path: false

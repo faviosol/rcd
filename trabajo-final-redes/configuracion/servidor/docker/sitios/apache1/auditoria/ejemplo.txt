@@ -1,0 +1,2 @@
+Archivo de prueba sin información confidencial.
+Recurso equivalente al de la auditoría inicial para comparar el futuro hardening.
