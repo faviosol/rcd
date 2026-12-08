@@ -4,3 +4,5 @@
 *.ext text eol=lf
 *.py text eol=lf
 *.md text eol=lf
+# Conservar los bytes y el SHA-256 de la exportación textual histórica.
+evidencias/wireshark/http-inicial-flujo.txt -text

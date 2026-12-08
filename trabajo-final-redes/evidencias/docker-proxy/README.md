@@ -4,7 +4,7 @@
 
 **Fecha de pruebas:** 2 de diciembre de 2026 (hora de Perú), según las marcas visibles de Nmap y HTTP.
 
-**Estado:** Instalación, despliegue y pruebas finalizados por el responsable del laboratorio; resultados documentados a partir de las capturas 16 a 25, con los límites indicados en cada apartado.
+**Estado:** Instalación, despliegue y pruebas finalizados por el responsable del laboratorio; resultados documentados a partir de las capturas 16 a 26, con los límites indicados en cada apartado. La captura 26 complementa las pruebas originales 16–25 con la respuesta HTTP después de recuperar Apache 2.
 
 Ubuntu Server en VirtualBox (`192.168.56.101`) ejecuta tres Apache mediante Docker Compose y Nginx nativo como proxy inverso. Las pruebas externas se realizaron desde Windows. Esta etapa continúa la [auditoría inicial](../auditoria/README.md), conservada sin cambios. La [guía reproducible](../../configuracion/servidor/README.md) contiene las configuraciones y los procedimientos de instalación y operación.
 
@@ -220,4 +220,4 @@ Las verificaciones de preparación realizadas el 2 de diciembre son distintas de
 
 El motor Linux de Docker Desktop no estaba activo durante la preparación, por lo que esas verificaciones no incluyeron contenedores en ejecución ni `nginx -t`. Las versiones de Compose de Windows y Ubuntu corresponden a instalaciones diferentes.
 
-Las capturas no incluyen la salida de `scripts/verificar.sh`, `nginx -t`, la inspección de montajes de solo lectura, las redirecciones de rutas sin barra, el acceso al directorio de auditoría ni una respuesta HTTP tras recuperar Apache 2 o reiniciar Ubuntu. Esos resultados no se dan por demostrados. HTTPS, hardening y firewall corresponden a etapas posteriores.
+Las capturas 16–25 no incluyen la salida de `scripts/verificar.sh`, `nginx -t`, la inspección de montajes de solo lectura, las redirecciones de rutas sin barra, el acceso al directorio de auditoría ni una respuesta HTTP tras recuperar Apache 2 o reiniciar Ubuntu. La [captura adicional 26](26-recuperacion-apache2.png) sí acredita HTTP 200 desde Windows después de recuperar Apache 2; no prueba por sí sola acceso tras reinicio de Ubuntu. Los demás límites se conservan. HTTPS, hardening y firewall corresponden a etapas posteriores.

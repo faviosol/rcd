@@ -11,7 +11,7 @@ La validación funcional de la etapa 3 terminó satisfactoriamente según el res
 | Pruebas y protección local | [Pruebas de guardas](../configuracion/servidor/tests/test_script_safety.py), [contrato Compose](../configuracion/servidor/tests/test_compose_model.py), [LF](../.gitattributes), [exclusión de material privado](../.gitignore) |
 | Índices y operación | [README principal](../README.md), [servidor](../configuracion/servidor/README.md), [seguridad](../configuracion/seguridad/README.md), [firewall](../configuracion/firewall/README.md) |
 | Procedimientos y trazabilidad | [Guía](hardening-firewall.md), [procedencia](procedencia-configuraciones.md), [matriz y discrepancias PDF](trazabilidad-etapa-3.md), [capturas pendientes](capturas-pendientes-etapa-3.md) |
-| Evidencias y registro | Nuevos índices [27–35](../evidencias/pruebas/README.md) y [36–39](../evidencias/firewall/README.md); [registro local de tareas](../odd/tasks/hardening-firewall.md) |
+| Evidencias y registro | Nuevos índices [27–35](../evidencias/pruebas/README.md) y [36–39](../evidencias/firewall/README.md). El registro de tareas es seguimiento local excluido de Git y no forma parte de la entrega pública. |
 
 Las trece fotografías 27–39 ya estaban presentes al iniciar el trabajo y siguen sin modificaciones. No se incorporó el PDF ni se copiaron indiscriminadamente los archivos de recuperación. La diferencia entre hashes originales y copias normalizadas de Nginx/Apache está documentada en procedencia.
 
@@ -84,7 +84,7 @@ El verificador mantiene el mensaje genérico «Pendientes: Nmap externo y valida
 
 - `instalar-dependencias.sh` y `desplegar.sh` siguen sin validación funcional en Ubuntu. Las comprobaciones sintácticas previas y el éxito de requisitos/verificador no acreditan su instalación o despliegue. El despliegue sigue sin transacción ni reversión automática.
 - 27b, 28b y 39c se omiten por redundancia o insuficiente valor adicional. El error `ystemctl` de 27 y la IP histórica de 28 permanecen; la instantánea apagada sigue informada, sin captura propia. No quedan capturas obligatorias abiertas para el cierre acordado.
-- El análisis de eventos `UFW BLOCK` se traslada a la etapa 4. No se aporta un evento real en esta entrega; una regla LOG no equivale a un evento.
+- La etapa 3 no aportó eventos reales `UFW BLOCK`; una regla LOG no equivale a un evento. El análisis trasladado se completó después, el 08/12/2026, con tres eventos visibles en la [evidencia 56 de etapa 4](../evidencias/logs/56-firewall-registro-eventos-ufw-block.png).
 - Se conservan la ausencia de CRL/OCSP, la excepción de revocación Windows y la retirada posterior de la CA. No se evaluó completamente IPv6 ni se atribuye a UFW todo el aislamiento Docker. No se repitió la auditoría integral anterior.
 
 ## Comprobación de esta actualización documental

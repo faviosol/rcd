@@ -81,7 +81,7 @@ Repetir la petición: se espera `200 OK`. Una prueba futura no sustituye las cap
 
 La salida recuperada contiene `DOCKER-USER` y `DOCKER-FORWARD`. El aislamiento depende también de publicar `8081–8083` exclusivamente en `127.0.0.1` y de las reglas que administra Docker; no se atribuye exclusivamente a UFW. El escaneo observado cubre seis puertos TCP desde Windows y no equivale a un inventario completo de exposición.
 
-El análisis de eventos `UFW BLOCK` se traslada a la etapa 4. No hay evidencia de un evento real `UFW BLOCK` en esta entrega. Las cadenas raw contienen reglas LOG con ese prefijo, con contadores visibles, pero no son el registro de un paquete bloqueado. Una consulta futura puede ser:
+La exportación de etapa 3 no contiene un registro de eventos `UFW BLOCK`: sus cadenas raw muestran reglas LOG y contadores, no eventos de paquetes. El análisis trasladado se completó el 08/12/2026 con tres eventos visibles en la [evidencia 56 de etapa 4](../../evidencias/logs/56-firewall-registro-eventos-ufw-block.png). Para una investigación posterior puede consultarse:
 
 ```bash
 sudo journalctl -k --since '10 minutes ago' --no-pager --grep='UFW BLOCK'

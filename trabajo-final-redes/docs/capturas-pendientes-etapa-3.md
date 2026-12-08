@@ -23,6 +23,6 @@ La propuesta única `firewall/39b-verificacion-consolidada-reinicio.png` se conc
 | 27b — continuidad tras actualización | Omitida por redundancia con la consolidación final. | El error `ystemctl` en 27 permanece; 39b no reconstruye el estado exacto de la actualización original. |
 | 28b — SSH en IP vigente | Omitida por redundancia. | 28 usa `.101`; 39b muestra `.10` y SSH efectivo, pero no repite un intento de contraseña desde Windows ni todos los Match. |
 | 39c — instantánea final | Omitida por insuficiente valor adicional. | Nombre y estado apagado de la instantánea siguen informados, sin captura propia. |
-| 37b — evento UFW BLOCK | Análisis trasladado a la etapa 4. | Las reglas LOG no acreditan eventos reales; no se aporta un evento en esta etapa. |
+| 37b — evento UFW BLOCK | Análisis trasladado y completado en la [evidencia 56 de etapa 4](../evidencias/logs/56-firewall-registro-eventos-ufw-block.png). | Las reglas LOG de etapa 3 no acreditan eventos; 56 muestra tres eventos posteriores del 08/12/2026, sin crear ni reemplazar una captura 37b. |
 
 No quedan capturas obligatorias abiertas para el cierre acordado de la etapa 3. Permanecen sin validación funcional en Ubuntu `instalar-dependencias.sh` y `desplegar.sh`; la validación de requisitos/verificador no los acredita. Consultar el [informe final](validacion-etapa-3.md), la [matriz](trazabilidad-etapa-3.md) y los índices de [pruebas](../evidencias/pruebas/README.md) y [firewall](../evidencias/firewall/README.md) para las fuentes y límites.

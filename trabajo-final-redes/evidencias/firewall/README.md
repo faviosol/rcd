@@ -45,7 +45,7 @@
 
 ## Registros y pruebas pendientes
 
-Las salidas UFW recuperadas contienen reglas LOG con prefijo `[UFW BLOCK]`, pero no un journal de eventos. No se afirma la existencia de un registro concreto de bloqueo. El [registro de capturas](../../docs/capturas-pendientes-etapa-3.md) recoge el cierre con 39b sin reemplazar 39. El análisis de eventos `UFW BLOCK` se traslada a la etapa 4; 39c se omite por insuficiente valor adicional y la instantánea sigue informada, sin captura propia.
+Las salidas UFW recuperadas de etapa 3 contienen reglas LOG con prefijo `[UFW BLOCK]`, pero no un journal de eventos; no acreditan un bloqueo concreto. El [registro de capturas](../../docs/capturas-pendientes-etapa-3.md) recoge el cierre con 39b sin reemplazar 39. El análisis trasladado se completó después con tres eventos del 08/12/2026 en la [evidencia 56 de etapa 4](../logs/56-firewall-registro-eventos-ufw-block.png). 39c se omite por insuficiente valor adicional y la instantánea sigue informada, sin captura propia.
 
 Las evidencias de hardening anteriores están en [pruebas27–35](../pruebas/README.md). La ubicación real de39 es esta carpeta; el inventario del PDF que la ubica en `pruebas/` se registra como errata.
 

@@ -10,6 +10,7 @@ Las configuraciones de esta entrega proceden de Ubuntu Server, no de una reconst
 - Los doce archivos enumerados por el manifiesto fueron verificados otra vez en Windows antes de utilizarlos. Las copias externas permanecen intactas.
 - `contexto.txt` registra `2026-12-03T15:14:16+00:00`, hostname `http-server` y siete minutos de uptime. Es contexto de recuperación, no prueba completa de persistencia.
 - PDF externo: `Guia_RCD_Etapa_3_Hardening_y_Firewall.pdf`, 29 páginas completas leídas por extracción de texto. SHA-256 calculado localmente: `a33c9fd54235e92695f9439a5fd05872e33fd2d449ef5bc2675f9b10c01eed4c`. Esta huella identifica el PDF leído; no había una huella independiente proporcionada para autenticarlo. No se incorpora al repositorio.
+- La auditoría de cierre también contrastó `Guia_RCD_Etapa_3_Hardening_y_Firewall_v2.pdf`, 32 páginas, recuperado en la misma carpeta ahora ubicada en `C:\Users\USER\Downloads\redes [PARCIAL DE AHORA]\rcd-recuperacion-hardening`. SHA-256: `7a43ab3e347d182896489c3757878b90952f4d84c3b577db74a96613c3a53045`. Su página 32 reproduce los criterios y pesos informados por el responsable. Es una guía de aprendizaje, no la fuente académica original ni una calificación; no se dispone aquí del documento académico original para autenticar esa rúbrica. El PDF permanece externo.
 
 La verificación local contrastó el manifiesto con la huella proporcionada y cada nombre con una lista explícita de doce archivos; rechazó nombres desconocidos o duplicados y comparó los hashes de los archivos. El responsable informó además de la comparación previa entre originales Ubuntu, exportaciones y recepción Windows.
 
@@ -41,7 +42,7 @@ Las otras cuatro configuraciones se conservaron byte-equivalentes a sus fuentes.
 
 `ufw-status-verbose.txt`, `ufw-status-numbered.txt`, `ufw-show-added.txt` y `ufw-show-raw.txt` respaldan el [informe de firewall](../configuracion/firewall/README.md). Se utilizan como fuentes de contraste; no se copia indiscriminadamente la carpeta externa.
 
-La salida raw contiene cadenas Docker y reglas de logging con prefijo `[UFW BLOCK]`. Una regla LOG no es un evento registrado. No se recuperó un journal o archivo de eventos que permita afirmar que hubo un registro de bloqueo concreto.
+La salida raw contiene cadenas Docker y reglas de logging con prefijo `[UFW BLOCK]`. Una regla LOG no es un evento registrado. En esa recuperación de etapa 3 no se obtuvo un journal o archivo de eventos que acreditara un bloqueo concreto. La [evidencia 56 de etapa 4](../evidencias/logs/56-firewall-registro-eventos-ufw-block.png) sí muestra tres eventos del 08/12/2026; es evidencia posterior, no contenido de la exportación histórica.
 
 ## Límites de integridad y ejecución
 

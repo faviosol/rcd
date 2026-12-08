@@ -13,8 +13,8 @@
 3. [Infraestructura Docker, Nginx y conectividad](evidencias/docker-proxy/README.md) y [guía reproducible de instalación y despliegue](configuracion/servidor/README.md).
 4. [Hardening y configuración segura](docs/hardening-firewall.md), [configuraciones públicas](configuracion/seguridad/README.md) y [evidencias27–35](evidencias/pruebas/README.md).
 5. [Firewall y control de acceso](configuracion/firewall/README.md), con [evidencias36–39](evidencias/firewall/README.md).
-6. [Análisis de tráfico HTTP/HTTPS y terminación TLS (etapa 4)](docs/trafico-incidentes.md#2-análisis-de-tráfico): evidencias 40–43.2 y dos PCAPNG; [captura HTTP inicial](evidencias/wireshark/http-inicial.pcapng) conservada.
-7. [Registros, monitoreo, tres incidentes y validación final (etapa 4)](docs/trafico-incidentes.md): ejecución del 08/12/2026, evidencias 44–59 y límites documentados. La captura 47 difiere de dos valores de monitoreo informados; se conserva esa discrepancia.
+6. [Análisis de tráfico HTTP/HTTPS y terminación TLS (etapa 4)](docs/trafico-incidentes.md#2-análisis-de-tráfico): evidencias 40–43.2 y dos PCAPNG; auditoría inicial conservada como [captura de paquetes](evidencias/wireshark/wirercd.pcapng) y [flujo textual](evidencias/wireshark/http-inicial-flujo.txt), con [procedencia y hashes](evidencias/wireshark/README.md#auditoría-inicial-captura-y-flujo-textual).
+7. [Registros, monitoreo, tres incidentes y validación final (etapa 4)](docs/trafico-incidentes.md): ejecución del 08/12/2026, evidencias 44–59 y límites documentados. El monitoreo distingue la muestra de la captura 47 de los valores informados de otra toma.
 
 ## Organización de evidencias
 
@@ -36,10 +36,10 @@ Los registros01–26, sus informes y sus referencias a `192.168.56.101` permanec
 | [Guía manual](docs/hardening-firewall.md) | Procedimientos reproducibles, orden seguro y límites de ejecución. |
 | [Procedencia e integridad](docs/procedencia-configuraciones.md) | Hashes, fuentes recuperadas y exclusión de secretos. |
 | [Matriz de trazabilidad](docs/trazabilidad-etapa-3.md) | PDF, configuración, procedimiento, evidencia y resultado; discrepancias separadas. |
-| [Capturas pendientes](docs/capturas-pendientes-etapa-3.md) | Capturas aportadas, límites, omisiones decididas y análisis UFW BLOCK trasladado a la etapa 4. |
+| [Capturas pendientes](docs/capturas-pendientes-etapa-3.md) | Capturas aportadas, límites y omisiones decididas; el análisis UFW BLOCK trasladado a etapa 4 se resolvió con la [evidencia 56](evidencias/logs/56-firewall-registro-eventos-ufw-block.png). |
 | [Validación y propuesta de commits](docs/validacion-etapa-3.md) | Resultados finales Ubuntu/Windows, fuentes de evidencia y scripts aún no validados. |
 
-La guía PDF externa se contrastó completa y no se incorpora todavía a Git. No contiene una rúbrica académica con puntajes; no se inventaron criterios de evaluación. No hay claves privadas, credenciales ni certificados de esta instancia en el repositorio.
+La guía técnica original de 29 páginas no contiene una rúbrica académica. La matriz conserva los criterios y pesos informados por el responsable, también reproducidos en la guía externa v2; su [procedencia y límites](docs/trazabilidad-etapa-3.md) se distinguen de una fuente académica original, no adjunta. No se atribuye una calificación. No hay claves privadas, credenciales ni certificados de esta instancia en el repositorio.
 
 ## Asistencia técnica
 
