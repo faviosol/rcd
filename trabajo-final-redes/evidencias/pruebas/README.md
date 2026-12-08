@@ -92,3 +92,12 @@ Las evidencias [36–39](../firewall/README.md) completan firewall, recuperació
 | [35c](35c-restricciones-apache-directo.png) | Los puertos locales 8081/8082/8083 responden HEAD `200`, `Server: Apache` sin versión y TRACE `405`. En 8081, GET del directorio `auditoria/` da `403` y del archivo `auditoria/ejemplo.txt` da `200`. | Directorio/archivo comprobados solo en apache1. Impide listar; permite descargar un archivo conocido. |
 
 Las tres capturas [39b](../firewall/README.md#39b-verificación-consolidada-final) complementan la continuidad y las pruebas posteriores al reinicio informado. 27b y 28b se omiten por decisión del responsable; las limitaciones propias de las imágenes originales 27 y 28 se conservan.
+
+## Etapa 4: validación posterior a incidentes
+
+| Evidencia del 08/12/2026 | Contenido |
+|---|---|
+| [58](58-verificacion-local-posterior-incidentes.png) | Verificación local de certificado, Nginx, tres Apache y UFW. |
+| [59](59-verificacion-externa-posterior-incidentes.png) | Puertos desde Windows y HTTP 200 en las tres rutas HTTPS. |
+
+La interpretación y los límites se encuentran en el [informe de etapa 4](../../docs/trafico-incidentes.md#6-validación-final-posterior-a-los-incidentes). Estas capturas no documentan otro reinicio; la persistencia corresponde al registro anterior de etapa 3.

@@ -6,13 +6,15 @@
 
 ## Índice de avances
 
+**Etapa 4 documentada:** tráfico, registros, monitoreo e incidentes del 08/12/2026, con [informe técnico y trazabilidad](docs/trafico-incidentes.md), 21 capturas y dos PCAPNG nuevos. Las limitaciones de evidencia se detallan en el informe; no se realizó un nuevo reinicio para su validación final.
+
 1. [Inventario y reconocimiento (Parte I)](evidencias/auditoria/README.md#1-inventario-del-servidor).
 2. [Auditoría y matriz de riesgos (Parte II)](evidencias/auditoria/README.md#6-matriz-de-riesgos).
 3. [Infraestructura Docker, Nginx y conectividad](evidencias/docker-proxy/README.md) y [guía reproducible de instalación y despliegue](configuracion/servidor/README.md).
 4. [Hardening y configuración segura](docs/hardening-firewall.md), [configuraciones públicas](configuracion/seguridad/README.md) y [evidencias27–35](evidencias/pruebas/README.md).
 5. [Firewall y control de acceso](configuracion/firewall/README.md), con [evidencias36–39](evidencias/firewall/README.md).
-6. Análisis de tráfico Wireshark y HTTPS (Partes V y VI): [captura HTTP inicial](evidencias/wireshark/http-inicial.pcapng) conservada; HTTPS operativo, análisis comparativo de tráfico aún pendiente.
-7. Pruebas posteriores, registros, monitoreo e incidente (Partes VII a XI): pendientes. La caída controlada de Apache 2 documentada en esta etapa no sustituye esas actividades.
+6. [Análisis de tráfico HTTP/HTTPS y terminación TLS (etapa 4)](docs/trafico-incidentes.md#2-análisis-de-tráfico): evidencias 40–43.2 y dos PCAPNG; [captura HTTP inicial](evidencias/wireshark/http-inicial.pcapng) conservada.
+7. [Registros, monitoreo, tres incidentes y validación final (etapa 4)](docs/trafico-incidentes.md): ejecución del 08/12/2026, evidencias 44–59 y límites documentados. La captura 47 difiere de dos valores de monitoreo informados; se conserva esa discrepancia.
 
 ## Organización de evidencias
 
@@ -21,9 +23,9 @@
 | `evidencias/auditoria/` | Estado inicial del servidor; capturas 01 a 15 y su informe |
 | `evidencias/docker-proxy/` | Infraestructura Docker, Nginx y conectividad; capturas históricas16–26 |
 | `evidencias/firewall/` | Reglas, bloqueo temporal, recuperación y persistencia; capturas36–39 y tres 39b |
-| `evidencias/logs/` | Monitoreo, registros e incidentes |
-| `evidencias/pruebas/` | Actualización, SSH, permisos, red, TLS y Apache; capturas27–35, 31b, 31c, 35b y 35c |
-| `evidencias/wireshark/` | Análisis de tráfico y archivos PCAPNG |
+| [`evidencias/logs/`](evidencias/logs/README.md) | Registros 44–46, monitoreo 47–49 e incidentes y recuperación 50–57 |
+| [`evidencias/pruebas/`](evidencias/pruebas/README.md) | Actualización, SSH, permisos, red, TLS y Apache; capturas27–35, 31b, 31c, 35b y 35c; validación final 58–59 |
+| [`evidencias/wireshark/`](evidencias/wireshark/README.md) | Tráfico 40–43.2, PCAPNG HTTP/HTTPS nuevos y captura inicial histórica |
 
 Los registros01–26, sus informes y sus referencias a `192.168.56.101` permanecen históricos e intactos. La cuarta evidencia de pfSense no forma parte de esta actualización.
 
