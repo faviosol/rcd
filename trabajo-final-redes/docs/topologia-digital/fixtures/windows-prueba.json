@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "rcd.discovery/v1",
+  "platform": "windows",
+  "scope": {
+    "project": "rcd-http"
+  },
+  "observedAt": "2000-01-01T00:00:00Z",
+  "provenance": {
+    "kind": "fixture",
+    "collector": "fixture-sintetico-no-ejecutado"
+  },
+  "observations": {
+    "adapters": {
+      "status": "ok",
+      "observedAt": "2000-01-01T00:00:00Z",
+      "command": [
+        "Get-NetIPAddress"
+      ],
+      "data": [
+        {
+          "name": "Host-Only de prueba",
+          "interfaceIndex": 7,
+          "status": "Up",
+          "addresses": [
+            {
+              "address": "192.168.56.1",
+              "prefixLength": 24
+            }
+          ]
+        }
+      ]
+    },
+    "virtualbox": {
+      "status": "ok",
+      "observedAt": "2000-01-01T00:00:00Z",
+      "command": [
+        "VBoxManage",
+        "showvminfo",
+        "VM-RCD-PRUEBA",
+        "--machinereadable"
+      ],
+      "data": {
+        "vmName": "VM-RCD-PRUEBA",
+        "nics": [
+          {
+            "slot": 1,
+            "mode": "nat"
+          },
+          {
+            "slot": 2,
+            "mode": "hostonly",
+            "hostOnlyAdapter": "Host-Only de prueba"
+          }
+        ]
+      }
+    }
+  }
+}

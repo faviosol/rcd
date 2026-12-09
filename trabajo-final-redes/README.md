@@ -16,6 +16,38 @@
 6. [Análisis de tráfico HTTP/HTTPS y terminación TLS (etapa 4)](docs/trafico-incidentes.md#2-análisis-de-tráfico): evidencias 40–43.2 y dos PCAPNG; auditoría inicial conservada como [captura de paquetes](evidencias/wireshark/wirercd.pcapng) y [flujo textual](evidencias/wireshark/http-inicial-flujo.txt), con [procedencia y hashes](evidencias/wireshark/README.md#auditoría-inicial-captura-y-flujo-textual).
 7. [Registros, monitoreo, tres incidentes y validación final (etapa 4)](docs/trafico-incidentes.md): ejecución del 08/12/2026, evidencias 44–59 y límites documentados. El monitoreo distingue la muestra de la captura 47 de los valores informados de otra toma.
 
+## Diagramas definitivos y prototipo de topología digital
+
+### Topología de red
+
+![Topología observada: Windows, VirtualBox, NAT, Host-Only, Ubuntu y red Docker](docs/topologia.png)
+
+[PNG para el informe](docs/topologia.png) · [SVG vectorial](evidencias/topologia/visualizacion-2d/topologia.svg) · [Vista HTML](evidencias/topologia/visualizacion-2d/topologia.html).
+
+### Arquitectura HTTP y administración
+
+![Arquitectura HTTP: cliente, UFW, SSH, Nginx, TLS, publicaciones loopback y Apache](docs/arquitectura.png)
+
+[PNG para el informe](docs/arquitectura.png) · [SVG vectorial](evidencias/topologia/visualizacion-2d/http.svg) · [Vista HTML](evidencias/topologia/visualizacion-2d/http.html).
+
+El [prototipo de topología digital de nivel 2](docs/topologia-digital/README.md) genera estas vistas mediante HTML, SVG y JavaScript nativo a partir del modelo JSON existente. Utiliza observaciones reales de Windows (**09/12/2026, 02:46:17 UTC**) y Ubuntu (**09/12/2026, 02:52:06 UTC**). Las rutas HTTP y la terminación TLS proceden de la configuración versionada de Nginx, cuyo hash se contrasta con el modelo; no se presentan como una lectura de la configuración desplegada.
+
+Los diagramas diferencian alojamiento, pertenencia a redes y comunicación configurada. Las relaciones inferidas están identificadas y ninguna flecha acredita conectividad comprobada. Es una instantánea IPv4: **no implementa sincronización automática ni simulación predictiva (niveles 3 y 4)**. Estos niveles de madurez son independientes de las etapas del proyecto HTTP. Las exportaciones incluyen fechas y procedencia; no requieren publicar las adquisiciones privadas. Su regeneración desde un clon limpio requiere aportar localmente un modelo revisado, ya que `observaciones/` se excluye de Git.
+
+Shumoku CLI 0.2.28 se conserva como antecedente experimental y visualizador complementario. Sus [ejemplos históricos](evidencias/topologia/README.md#resultados-gráficos-de-prueba) usan fixtures o configuración esperada y no reemplazan estas figuras basadas en observaciones reales. La investigación permanece cerrada temporalmente.
+
+## Estado de la entrega académica
+
+| Elemento | Estado comprobado en el repositorio |
+|---|---|
+| Diagramas requeridos | Disponibles en `docs/topologia.png` y `docs/arquitectura.png`, con SVG y HTML complementarios. |
+| Configuraciones, procedimientos y evidencias | Disponibles en los índices anteriores; la [matriz de trazabilidad](docs/trazabilidad-etapa-3.md) y el [informe de etapa 4](docs/trafico-incidentes.md) distinguen resultados, fuentes y límites. |
+| Informe académico final en PDF | **Pendiente:** no hay un PDF de entrega incorporado. Las guías técnicas externas citadas no sustituyen el informe final. |
+| Enlace del video | **Pendiente:** no hay una URL del video de entrega documentada. Debe añadirse el enlace real y comprobarse su acceso. |
+| Pruebas mediante ping, Nmap y traceroute | La matriz respalda ping y Nmap. La [evidencia 62](evidencias/topologia/62-tracert-windows-ubuntu.png) complementa el criterio con `tracert -d 192.168.56.10` desde Windows: traza completa, un salto y tres mediciones de 2, 2 y 1 ms. La captura no aporta fecha/hora; no prueba HTTP/HTTPS ni otras rutas. |
+| Rúbrica y sustentación | La matriz recoge los criterios y pesos informados por el responsable; no está adjunta la rúbrica académica original. No se acredita una calificación ni la sustentación individual de 5–10 minutos mediante los archivos. |
+| Publicación final | Preparación local en `docs/entrega-final`, con destino previsto `main`; el commit y la publicación del PR quedan sujetos a aprobación. |
+
 ## Organización de evidencias
 
 | Directorio | Contenido |
@@ -42,5 +74,7 @@ Los registros01–26, sus informes y sus referencias a `192.168.56.101` permanec
 La guía técnica original de 29 páginas no contiene una rúbrica académica. La matriz conserva los criterios y pesos informados por el responsable, también reproducidos en la guía externa v2; su [procedencia y límites](docs/trazabilidad-etapa-3.md) se distinguen de una fuente académica original, no adjunta. No se atribuye una calificación. No hay claves privadas, credenciales ni certificados de esta instancia en el repositorio.
 
 ## Asistencia técnica
+
+Las [evidencias de topología](evidencias/topologia/README.md) conservan las consultas manuales 60–61, la prueba de ruta 62, los experimentos Shumoku y las exportaciones 2D definitivas, con sus distintas procedencias.
 
 Se utilizó Codex CLI con Gentleman como herramienta de asistencia para preparar los archivos reproducibles, revisar las capturas y redactar la documentación. La instalación, el despliegue y las pruebas en Ubuntu fueron ejecutados por el responsable del laboratorio; la asistencia documental no sustituye las evidencias ni la validación humana.

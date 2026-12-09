@@ -1,0 +1,318 @@
+{
+  "schemaVersion": "rcd.discovery/v1",
+  "platform": "ubuntu",
+  "scope": {
+    "project": "rcd-http"
+  },
+  "observedAt": "2000-01-01T00:00:00Z",
+  "provenance": {
+    "kind": "fixture",
+    "collector": "fixture-sintetico-no-ejecutado"
+  },
+  "observations": {
+    "interfaces": {
+      "status": "ok",
+      "observedAt": "2000-01-01T00:00:00Z",
+      "command": [
+        "ip",
+        "-j",
+        "addr"
+      ],
+      "data": [
+        {
+          "ifindex": 1,
+          "ifname": "lo",
+          "operstate": "UP",
+          "addr_info": [
+            {
+              "family": "inet",
+              "local": "127.0.0.1",
+              "prefixlen": 8,
+              "scope": "host"
+            }
+          ]
+        },
+        {
+          "ifindex": 2,
+          "ifname": "enp0s3",
+          "operstate": "UP",
+          "addr_info": [
+            {
+              "family": "inet",
+              "local": "10.0.2.15",
+              "prefixlen": 24,
+              "scope": "global"
+            }
+          ]
+        },
+        {
+          "ifindex": 3,
+          "ifname": "enp0s8",
+          "operstate": "UP",
+          "addr_info": [
+            {
+              "family": "inet",
+              "local": "192.168.56.10",
+              "prefixlen": 24,
+              "scope": "global"
+            }
+          ]
+        },
+        {
+          "ifindex": 4,
+          "ifname": "docker0",
+          "operstate": "DOWN",
+          "addr_info": [
+            {
+              "family": "inet",
+              "local": "172.17.0.1",
+              "prefixlen": 16,
+              "scope": "global"
+            }
+          ]
+        },
+        {
+          "ifindex": 5,
+          "ifname": "br-fixture",
+          "operstate": "UP",
+          "addr_info": [
+            {
+              "family": "inet",
+              "local": "172.18.0.1",
+              "prefixlen": 16,
+              "scope": "global"
+            }
+          ]
+        }
+      ]
+    },
+    "routes": {
+      "status": "ok",
+      "observedAt": "2000-01-01T00:00:00Z",
+      "command": [
+        "ip",
+        "-j",
+        "route"
+      ],
+      "data": [
+        {
+          "dst": "default",
+          "gateway": "10.0.2.2",
+          "dev": "enp0s3",
+          "prefsrc": "10.0.2.15"
+        },
+        {
+          "dst": "172.18.0.0/16",
+          "dev": "br-fixture"
+        },
+        {
+          "dst": "192.168.56.0/24",
+          "dev": "enp0s8"
+        }
+      ]
+    },
+    "dockerNetwork": {
+      "status": "ok",
+      "observedAt": "2000-01-01T00:00:00Z",
+      "command": [
+        "docker",
+        "--host",
+        "unix:///var/run/docker.sock",
+        "network",
+        "inspect",
+        "--format",
+        "PROYECCION_PERMITIDA",
+        "rcd-http_default"
+      ],
+      "data": {
+        "id": "fixture-network",
+        "name": "rcd-http_default",
+        "driver": "bridge",
+        "ipam": [
+          {
+            "Subnet": "172.18.0.0/16",
+            "Gateway": "172.18.0.1"
+          }
+        ],
+        "containers": {
+          "fixture-id-1": {
+            "Name": "rcd-http-apache1-1",
+            "IPv4Address": "172.18.0.31/16"
+          },
+          "fixture-id-2": {
+            "Name": "rcd-http-apache2-1",
+            "IPv4Address": "172.18.0.42/16"
+          },
+          "fixture-id-3": {
+            "Name": "rcd-http-apache3-1",
+            "IPv4Address": "172.18.0.53/16"
+          }
+        }
+      }
+    },
+    "containers": {
+      "status": "ok",
+      "observedAt": "2000-01-01T00:00:00Z",
+      "command": [
+        "docker",
+        "--host",
+        "unix:///var/run/docker.sock",
+        "container",
+        "inspect",
+        "--format",
+        "PROYECCION_PERMITIDA"
+      ],
+      "data": [
+        {
+          "id": "fixture-id-1",
+          "name": "rcd-http-apache1-1",
+          "image": "httpd:2.4.71",
+          "status": "running",
+          "project": "rcd-http",
+          "service": "apache1",
+          "ports": {
+            "80/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "8081"
+              }
+            ]
+          },
+          "networks": {
+            "rcd-http_default": {
+              "IPAddress": "172.18.0.31",
+              "IPPrefixLen": 16
+            }
+          }
+        },
+        {
+          "id": "fixture-id-2",
+          "name": "rcd-http-apache2-1",
+          "image": "httpd:2.4.71",
+          "status": "running",
+          "project": "rcd-http",
+          "service": "apache2",
+          "ports": {
+            "80/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "8082"
+              }
+            ]
+          },
+          "networks": {
+            "rcd-http_default": {
+              "IPAddress": "172.18.0.42",
+              "IPPrefixLen": 16
+            }
+          }
+        },
+        {
+          "id": "fixture-id-3",
+          "name": "rcd-http-apache3-1",
+          "image": "httpd:2.4.71",
+          "status": "running",
+          "project": "rcd-http",
+          "service": "apache3",
+          "ports": {
+            "80/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "8083"
+              }
+            ]
+          },
+          "networks": {
+            "rcd-http_default": {
+              "IPAddress": "172.18.0.53",
+              "IPPrefixLen": 16
+            }
+          }
+        }
+      ]
+    },
+    "listeners": {
+      "status": "ok",
+      "observedAt": "2000-01-01T00:00:00Z",
+      "command": [
+        "ss",
+        "-H",
+        "-ltn"
+      ],
+      "data": [
+        {
+          "address": "127.0.0.1",
+          "port": 8081
+        },
+        {
+          "address": "127.0.0.1",
+          "port": 8082
+        },
+        {
+          "address": "127.0.0.1",
+          "port": 8083
+        },
+        {
+          "address": "0.0.0.0",
+          "port": 22
+        },
+        {
+          "address": "0.0.0.0",
+          "port": 80
+        },
+        {
+          "address": "0.0.0.0",
+          "port": 443
+        }
+      ]
+    },
+    "services": {
+      "status": "ok",
+      "observedAt": "2000-01-01T00:00:00Z",
+      "command": [
+        "systemctl",
+        "show",
+        "--property=ActiveState",
+        "--value"
+      ],
+      "data": {
+        "nginx": "active",
+        "docker": "active",
+        "ssh": "active",
+        "ufw": "active"
+      }
+    },
+    "ufw": {
+      "status": "ok",
+      "observedAt": "2000-01-01T00:00:00Z",
+      "command": [
+        "ufw",
+        "status",
+        "numbered"
+      ],
+      "data": {
+        "status": "active",
+        "rules": [
+          {
+            "number": 1,
+            "to": "22/tcp on enp0s8",
+            "action": "ALLOW IN",
+            "from": "192.168.56.1"
+          },
+          {
+            "number": 2,
+            "to": "80/tcp on enp0s8",
+            "action": "ALLOW IN",
+            "from": "192.168.56.0/24"
+          },
+          {
+            "number": 3,
+            "to": "443/tcp on enp0s8",
+            "action": "ALLOW IN",
+            "from": "192.168.56.0/24"
+          }
+        ]
+      }
+    }
+  }
+}

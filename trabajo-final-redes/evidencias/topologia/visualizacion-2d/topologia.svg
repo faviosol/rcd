@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1700" viewBox="0 0 1920 1700" role="img" aria-labelledby="title-topologia desc-topologia">
+<title id="title-topologia">Topología de red · RCD</title><desc id="desc-topologia">Instantánea IPv4. Alojamiento por contención; pertenencia por líneas; flujos configurados por flechas discontinuas. Ningún enlace demuestra conectividad.</desc>
+<metadata>{&quot;sources&quot;:[{&quot;kind&quot;:&quot;versioned-config&quot;,&quot;path&quot;:&quot;../../configuracion/servidor/docker/compose.yaml&quot;,&quot;sha256&quot;:&quot;ac66cecc72e0a96239b9e3dfc58eaf4e27e8bff4aa362b31d73820f8e37acfca&quot;},{&quot;kind&quot;:&quot;versioned-config&quot;,&quot;path&quot;:&quot;../../configuracion/servidor/nginx/rcd-http.conf&quot;,&quot;sha256&quot;:&quot;8a571ec0f4eb310998002e75b306676db75000cfe439586ba33fed56fc149289&quot;},{&quot;kind&quot;:&quot;versioned-config&quot;,&quot;path&quot;:&quot;../../configuracion/seguridad/netplan/00-installer-config.yaml&quot;,&quot;sha256&quot;:&quot;fadfe12dbac4e7973d8b838a00241f8fcc0effd4cf4d782cedd8bc193094c24d&quot;},{&quot;kind&quot;:&quot;manual-evidence&quot;,&quot;path&quot;:&quot;../../evidencias/topologia/60-descubrimiento-interfaces-y-rutas.png&quot;,&quot;sha256&quot;:&quot;27e4993c381d4701512600c18357a24fa96ac9a18428a6dc07c3ae3cb3814a2b&quot;,&quot;observedAt&quot;:null},{&quot;kind&quot;:&quot;manual-evidence&quot;,&quot;path&quot;:&quot;../../evidencias/topologia/61-descubrimiento-red-interna-docker.png&quot;,&quot;sha256&quot;:&quot;a213ea8a5705b9614d005f262bce563205a535cfe095fd1355f41557b83bc088&quot;,&quot;observedAt&quot;:null},{&quot;kind&quot;:&quot;collection&quot;,&quot;platform&quot;:&quot;ubuntu&quot;,&quot;collector&quot;:&quot;recolectar-ubuntu.py&quot;,&quot;observedAt&quot;:&quot;2026-12-09T02:52:06Z&quot;},{&quot;kind&quot;:&quot;collection&quot;,&quot;platform&quot;:&quot;windows&quot;,&quot;collector&quot;:&quot;recolectar-windows.ps1&quot;,&quot;observedAt&quot;:&quot;2026-12-09T02:46:17.6277924Z&quot;}],&quot;observations&quot;:{&quot;windows&quot;:&quot;2026-12-09T02:46:17.6277924Z&quot;,&quot;ubuntu&quot;:&quot;2026-12-09T02:52:06Z&quot;},&quot;queryStatuses&quot;:{&quot;windows&quot;:{&quot;adapters&quot;:{&quot;status&quot;:&quot;ok&quot;,&quot;observedAt&quot;:&quot;2026-12-09T02:46:17.6277924Z&quot;,&quot;command&quot;:[&quot;Get-NetIPAddress&quot;,&quot;-AddressFamily&quot;,&quot;IPv4&quot;,&quot;-IPAddress&quot;,&quot;192.168.56.1&quot;]},&quot;virtualbox&quot;:{&quot;status&quot;:&quot;ok&quot;,&quot;observedAt&quot;:&quot;2026-12-09T02:46:17.6277924Z&quot;,&quot;command&quot;:[&quot;VBoxManage&quot;,&quot;showvminfo&quot;,&quot;UBUNTU-HTTP-SERVER&quot;,&quot;--machinereadable&quot;]}},&quot;ubuntu&quot;:{&quot;interfaces&quot;:{&quot;status&quot;:&quot;ok&quot;,&quot;observedAt&quot;:&quot;2026-12-09T02:52:06Z&quot;,&quot;command&quot;:[&quot;ip&quot;,&quot;-j&quot;,&quot;addr&quot;]},&quot;routes&quot;:{&quot;status&quot;:&quot;ok&quot;,&quot;observedAt&quot;:&quot;2026-12-09T02:52:06Z&quot;,&quot;command&quot;:[&quot;ip&quot;,&quot;-j&quot;,&quot;route&quot;]},&quot;dockerNetwork&quot;:{&quot;status&quot;:&quot;ok&quot;,&quot;observedAt&quot;:&quot;2026-12-09T02:52:06Z&quot;,&quot;command&quot;:[&quot;docker&quot;,&quot;--host&quot;,&quot;unix:///var/run/docker.sock&quot;,&quot;network&quot;,&quot;inspect&quot;,&quot;--format&quot;,&quot;{\&quot;id\&quot;:{{json .Id}},\&quot;name\&quot;:{{json .Name}},\&quot;driver\&quot;:{{json .Driver}},\&quot;ipam\&quot;:[{{range $i,$c := .IPAM.Config}}{{if $i}},{{end}}{\&quot;Subnet\&quot;:{{json $c.Subnet}},\&quot;Gateway\&quot;:{{json $c.Gateway}}}{{end}}],\&quot;containers\&quot;:{ {{$first := true}}{{range $id,$c := .Containers}}{{if not $first}},{{end}}{{$first = false}}{{json $id}}:{\&quot;Name\&quot;:{{json $c.Name}},\&quot;IPv4Address\&quot;:{{json $c.IPv4Address}},\&quot;IPv6Address\&quot;:{{json $c.IPv6Address}}}{{end}} }}&quot;,&quot;rcd-http_default&quot;]},&quot;containers&quot;:{&quot;status&quot;:&quot;ok&quot;,&quot;observedAt&quot;:&quot;2026-12-09T02:52:06Z&quot;,&quot;command&quot;:[&quot;docker&quot;,&quot;--host&quot;,&quot;unix:///var/run/docker.sock&quot;,&quot;container&quot;,&quot;inspect&quot;],&quot;commands&quot;:[[&quot;docker&quot;,&quot;--host&quot;,&quot;unix:///var/run/docker.sock&quot;,&quot;container&quot;,&quot;inspect&quot;,&quot;--format&quot;,&quot;{\&quot;id\&quot;:{{json .Id}},\&quot;name\&quot;:{{json .Name}},\&quot;image\&quot;:{{json .Config.Image}},\&quot;status\&quot;:{{json .State.Status}},\&quot;project\&quot;:{{json (index .Config.Labels \&quot;com.docker.compose.project\&quot;)}},\&quot;service\&quot;:{{json (index .Config.Labels \&quot;com.docker.compose.service\&quot;)}},\&quot;ports\&quot;:{\&quot;80/tcp\&quot;:{{json (index .NetworkSettings.Ports \&quot;80/tcp\&quot;)}}},\&quot;networks\&quot;:{\&quot;rcd-http_default\&quot;:{{$n := index .NetworkSettings.Networks \&quot;rcd-http_default\&quot;}}{{if $n}}{\&quot;IPAddress\&quot;:{{json $n.IPAddress}},\&quot;IPPrefixLen\&quot;:{{json $n.IPPrefixLen}},\&quot;GlobalIPv6Address\&quot;:{{json $n.GlobalIPv6Address}},\&quot;GlobalIPv6PrefixLen\&quot;:{{json $n.GlobalIPv6PrefixLen}}}{{else}}null{{end}} }}&quot;,&quot;rcd-http-apache1-1&quot;],[&quot;docker&quot;,&quot;--host&quot;,&quot;unix:///var/run/docker.sock&quot;,&quot;container&quot;,&quot;inspect&quot;,&quot;--format&quot;,&quot;{\&quot;id\&quot;:{{json .Id}},\&quot;name\&quot;:{{json .Name}},\&quot;image\&quot;:{{json .Config.Image}},\&quot;status\&quot;:{{json .State.Status}},\&quot;project\&quot;:{{json (index .Config.Labels \&quot;com.docker.compose.project\&quot;)}},\&quot;service\&quot;:{{json (index .Config.Labels \&quot;com.docker.compose.service\&quot;)}},\&quot;ports\&quot;:{\&quot;80/tcp\&quot;:{{json (index .NetworkSettings.Ports \&quot;80/tcp\&quot;)}}},\&quot;networks\&quot;:{\&quot;rcd-http_default\&quot;:{{$n := index .NetworkSettings.Networks \&quot;rcd-http_default\&quot;}}{{if $n}}{\&quot;IPAddress\&quot;:{{json $n.IPAddress}},\&quot;IPPrefixLen\&quot;:{{json $n.IPPrefixLen}},\&quot;GlobalIPv6Address\&quot;:{{json $n.GlobalIPv6Address}},\&quot;GlobalIPv6PrefixLen\&quot;:{{json $n.GlobalIPv6PrefixLen}}}{{else}}null{{end}} }}&quot;,&quot;rcd-http-apache2-1&quot;],[&quot;docker&quot;,&quot;--host&quot;,&quot;unix:///var/run/docker.sock&quot;,&quot;container&quot;,&quot;inspect&quot;,&quot;--format&quot;,&quot;{\&quot;id\&quot;:{{json .Id}},\&quot;name\&quot;:{{json .Name}},\&quot;image\&quot;:{{json .Config.Image}},\&quot;status\&quot;:{{json .State.Status}},\&quot;project\&quot;:{{json (index .Config.Labels \&quot;com.docker.compose.project\&quot;)}},\&quot;service\&quot;:{{json (index .Config.Labels \&quot;com.docker.compose.service\&quot;)}},\&quot;ports\&quot;:{\&quot;80/tcp\&quot;:{{json (index .NetworkSettings.Ports \&quot;80/tcp\&quot;)}}},\&quot;networks\&quot;:{\&quot;rcd-http_default\&quot;:{{$n := index .NetworkSettings.Networks \&quot;rcd-http_default\&quot;}}{{if $n}}{\&quot;IPAddress\&quot;:{{json $n.IPAddress}},\&quot;IPPrefixLen\&quot;:{{json $n.IPPrefixLen}},\&quot;GlobalIPv6Address\&quot;:{{json $n.GlobalIPv6Address}},\&quot;GlobalIPv6PrefixLen\&quot;:{{json $n.GlobalIPv6PrefixLen}}}{{else}}null{{end}} }}&quot;,&quot;rcd-http-apache3-1&quot;]]},&quot;listeners&quot;:{&quot;status&quot;:&quot;ok&quot;,&quot;observedAt&quot;:&quot;2026-12-09T02:52:06Z&quot;,&quot;command&quot;:[&quot;ss&quot;,&quot;-H&quot;,&quot;-ltn&quot;]},&quot;ufw&quot;:{&quot;status&quot;:&quot;ok&quot;,&quot;observedAt&quot;:&quot;2026-12-09T02:52:07Z&quot;,&quot;command&quot;:[&quot;ufw&quot;,&quot;status&quot;,&quot;numbered&quot;]},&quot;services&quot;:{&quot;status&quot;:&quot;ok&quot;,&quot;observedAt&quot;:&quot;2026-12-09T02:52:07Z&quot;,&quot;command&quot;:[&quot;systemctl&quot;,&quot;show&quot;,&quot;--property=ActiveState&quot;,&quot;--value&quot;],&quot;commands&quot;:[[&quot;systemctl&quot;,&quot;show&quot;,&quot;--property=ActiveState&quot;,&quot;--value&quot;,&quot;nginx&quot;],[&quot;systemctl&quot;,&quot;show&quot;,&quot;--property=ActiveState&quot;,&quot;--value&quot;,&quot;docker&quot;],[&quot;systemctl&quot;,&quot;show&quot;,&quot;--property=ActiveState&quot;,&quot;--value&quot;,&quot;ssh&quot;],[&quot;systemctl&quot;,&quot;show&quot;,&quot;--property=ActiveState&quot;,&quot;--value&quot;,&quot;ufw&quot;]]}}},&quot;warnings&quot;:[]}</metadata>
+<defs><marker id="arrow-topologia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#93521d"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;font-size:22px;fill:#203449}.heading{font-size:38px;font-weight:700}.subtitle{font-size:24px}.group-title{font-size:22px;font-weight:700}.node-title{font-size:25px;font-weight:700}.badge{font-size:22px;fill:#53667b}.edge-label{font-size:22px;fill:#703e16;paint-order:stroke;stroke:#fff;stroke-width:9px;stroke-linejoin:round}.note{font-size:22px}.observed{fill:#fff;stroke:#27808b}.declared{fill:#fff8ed;stroke:#a66b2d}</style>
+<rect width="1920" height="1700" fill="#f6f8fb"/>
+<text x="50" y="65" class="heading" >RCD / Topología de red</text>
+<text x="50" y="108" class="subtitle" >OBSERVACIÓN REAL · instantánea estática · IPv4</text>
+<text x="50" y="152" class="badge" >▣ Alojamiento por contención    ━ Pertenencia de red    ┄ Inferencia    ⇢ Comunicación configurada; no probada</text>
+<g data-group="windows" data-kind="hosting"><rect x="40" y="200" width="1840" height="1170" rx="18" fill="#f0f3f8" stroke="#9eafbf" stroke-width="2" /><text x="60" y="234" class="group-title" >WINDOWS · alojamiento del hipervisor</text></g>
+<g data-group="virtualbox" data-kind="hosting"><rect x="440" y="255" width="1390" height="1075" rx="18" fill="#f0f3f8" stroke="#9eafbf" stroke-width="2" /><text x="460" y="289" class="group-title" >VIRTUALBOX · inventario de VM</text></g>
+<g data-group="ubuntu" data-kind="hosting"><rect x="900" y="310" width="890" height="990" rx="18" fill="#edf5f8" stroke="#9eafbf" stroke-width="2" stroke-dasharray="9 6"/><text x="920" y="344" class="group-title" >UBUNTU · asociación con UBUNTU-HTTP-SERVER inferida</text></g>
+<g data-from="windows-adapter" data-to="hostonly" data-kind="membership" data-verified="false"><title>membership: windows-adapter → hostonly; configurado u observado; conectividad no probada</title><polyline points="390,750 480,750" fill="none" stroke="#27808b" stroke-width="3"  />
+</g>
+<g data-from="nat" data-to="nat-interface" data-kind="membership" data-verified="false"><title>membership: nat → nat-interface; inferido; conectividad no probada</title><polyline points="810,485 940,485" fill="none" stroke="#27808b" stroke-width="3" stroke-dasharray="10 7" />
+<text x="875" y="471" class="edge-label" text-anchor="middle">inferida</text>
+</g>
+<g data-from="hostonly" data-to="host-interface" data-kind="membership" data-verified="false"><title>membership: hostonly → host-interface; inferido; conectividad no probada</title><polyline points="810,750 940,750" fill="none" stroke="#27808b" stroke-width="3" stroke-dasharray="10 7" />
+<text x="875" y="736" class="edge-label" text-anchor="middle">inferida</text>
+</g>
+<g data-from="bridge" data-to="container-0" data-kind="membership" data-verified="false"><title>membership: bridge → container-0; configurado u observado; conectividad no probada</title><polyline points="1350,620 1310,620 1310,790 1330,790" fill="none" stroke="#27808b" stroke-width="3"  />
+</g>
+<g data-from="bridge" data-to="container-1" data-kind="membership" data-verified="false"><title>membership: bridge → container-1; configurado u observado; conectividad no probada</title><polyline points="1350,620 1310,620 1310,960 1330,960" fill="none" stroke="#27808b" stroke-width="3"  />
+</g>
+<g data-from="bridge" data-to="container-2" data-kind="membership" data-verified="false"><title>membership: bridge → container-2; configurado u observado; conectividad no probada</title><polyline points="1350,620 1310,620 1310,1130 1330,1130" fill="none" stroke="#27808b" stroke-width="3"  />
+</g>
+<g data-node="windows-adapter" data-source="/observed/windows/adapters"><title>/observed/windows/adapters</title><rect class="observed" x="80" y="660" width="310" height="185" rx="12" stroke-width="2"/>
+<text x="98" y="695" class="node-title" >Adaptador Windows</text>
+<text x="98" y="733" class="" >Ethernet</text>
+<text x="98" y="762" class="" >192.168.56.1/24</text>
+<text x="98" y="791" class="" >Estado: Up</text>
+</g>
+<g data-node="nat" data-source="/observed/windows/virtualbox/nics"><title>/observed/windows/virtualbox/nics</title><rect class="observed" x="480" y="400" width="330" height="210" rx="12" stroke-width="2"/>
+<text x="498" y="435" class="node-title" >NAT · VirtualBox</text>
+<text x="498" y="473" class="" >NIC 1 · modo nat</text>
+<text x="498" y="502" class="" >Gateway de ruta: 10.0.2.2</text>
+<text x="498" y="531" class="" >Salida exterior no</text>
+<text x="498" y="560" class="" >probada</text>
+</g>
+<g data-node="hostonly" data-source="/observed/windows/virtualbox/nics"><title>/observed/windows/virtualbox/nics</title><rect class="observed" x="480" y="660" width="330" height="230" rx="12" stroke-width="2"/>
+<text x="498" y="695" class="node-title" >Host-Only ·</text>
+<text x="498" y="724" class="node-title" >VirtualBox</text>
+<text x="498" y="762" class="" >NIC 2</text>
+<text x="498" y="791" class="" >VirtualBox Host-Only</text>
+<text x="498" y="820" class="" >Ethernet Adapter</text>
+<text x="498" y="849" class="" >Red local entre host y VM</text>
+</g>
+<g data-node="nat-interface" data-source="/observed/ubuntu/interfaces"><title>/observed/ubuntu/interfaces</title><rect class="observed" x="940" y="400" width="350" height="210" rx="12" stroke-width="2"/>
+<text x="958" y="435" class="node-title" >enp0s3</text>
+<text x="958" y="473" class="" >10.0.2.15/24</text>
+<text x="958" y="502" class="" >Estado: UP</text>
+<text x="958" y="531" class="" >Ruta por defecto observada</text>
+</g>
+<g data-node="host-interface" data-source="/observed/ubuntu/interfaces"><title>/observed/ubuntu/interfaces</title><rect class="observed" x="940" y="660" width="350" height="185" rx="12" stroke-width="2"/>
+<text x="958" y="695" class="node-title" >enp0s8</text>
+<text x="958" y="733" class="" >192.168.56.10/24</text>
+<text x="958" y="762" class="" >Estado: UP</text>
+<text x="958" y="791" class="" >Interfaz prevista Host-Only</text>
+</g>
+<g data-node="bridge" data-source="/observed/ubuntu/network"><title>/observed/ubuntu/network</title><rect class="observed" x="1330" y="400" width="420" height="220" rx="12" stroke-width="2"/>
+<text x="1348" y="435" class="node-title" >rcd-http_default</text>
+<text x="1348" y="473" class="" >Driver: bridge</text>
+<text x="1348" y="502" class="" >172.18.0.0/16 · GW 172.18.0.1</text>
+<text x="1348" y="531" class="" >br-7847bc2ce661</text>
+<text x="1348" y="560" class="" >Estado: UP</text>
+</g>
+<g data-node="docker0" data-source="/observed/ubuntu/interfaces"><title>/observed/ubuntu/interfaces</title><rect class="observed" x="940" y="915" width="350" height="155" rx="12" stroke-width="2"/>
+<text x="958" y="950" class="node-title" >docker0 · red separada</text>
+<text x="958" y="988" class="" >172.17.0.1/16</text>
+<text x="958" y="1017" class="" >Estado: DOWN</text>
+<text x="958" y="1046" class="" >No es la red RCD</text>
+</g>
+<g data-node="lo" data-source="/observed/ubuntu/interfaces"><title>/observed/ubuntu/interfaces</title><rect class="observed" x="940" y="1100" width="350" height="145" rx="12" stroke-width="2"/>
+<text x="958" y="1135" class="node-title" >lo</text>
+<text x="958" y="1173" class="" >127.0.0.1/8</text>
+<text x="958" y="1202" class="" >Publicaciones: ver vista</text>
+<text x="958" y="1231" class="" >HTTP</text>
+</g>
+<g data-node="container-0" data-source="/observed/ubuntu/containers/0"><title>/observed/ubuntu/containers/0</title><rect class="observed" x="1330" y="720" width="420" height="150" rx="12" stroke-width="2"/>
+<text x="1348" y="755" class="node-title" >apache1</text>
+<text x="1348" y="793" class="" >rcd-http-apache1-1</text>
+<text x="1348" y="822" class="" >172.18.0.3/16</text>
+<text x="1348" y="851" class="" >Estado: running</text>
+</g>
+<g data-node="container-1" data-source="/observed/ubuntu/containers/1"><title>/observed/ubuntu/containers/1</title><rect class="observed" x="1330" y="890" width="420" height="150" rx="12" stroke-width="2"/>
+<text x="1348" y="925" class="node-title" >apache2</text>
+<text x="1348" y="963" class="" >rcd-http-apache2-1</text>
+<text x="1348" y="992" class="" >172.18.0.4/16</text>
+<text x="1348" y="1021" class="" >Estado: running</text>
+</g>
+<g data-node="container-2" data-source="/observed/ubuntu/containers/2"><title>/observed/ubuntu/containers/2</title><rect class="observed" x="1330" y="1060" width="420" height="150" rx="12" stroke-width="2"/>
+<text x="1348" y="1095" class="node-title" >apache3</text>
+<text x="1348" y="1133" class="" >rcd-http-apache3-1</text>
+<text x="1348" y="1162" class="" >172.18.0.2/16</text>
+<text x="1348" y="1191" class="" >Estado: running</text>
+</g>
+<path d="M 50 1400 H 1870" stroke="#b5c4d2"/>
+<text x="50" y="1430" class="node-title" >Sin pruebas de conectividad · las flechas representan intención/configuración, nunca tráfico verificado.</text>
+<text x="50" y="1470" class="note" >Alcance IPv4. Veth e IPv6 se conservan en el JSON y no se detallan en esta vista.</text>
+<text x="50" y="1504" class="note" >NIC ↔ interfaz y VM ↔ Ubuntu: asociaciones inferidas; identidad conjunta no verificada.</text>
+<text x="50" y="1538" class="note" >Los enlaces de red representan pertenencia o configuración, sin demostrar tránsito de paquetes.</text>
+<text x="50" y="1572" class="note" >Windows: 2026-12-09 02:46:17 UTC · Ubuntu: 2026-12-09 02:52:06 UTC</text>
+<text x="50" y="1606" class="note" >Modelo generado: 2026-12-09 02:54:54 UTC · SHA-256 y fechas por consulta en HTML y metadatos SVG.</text>
+<text x="50" y="1640" class="note" >Fuentes: recolectar-windows.ps1 · recolectar-ubuntu.py · configuración versionada: nginx/rcd-http.conf.</text>
+<text x="50" y="1674" class="note" >Capturas manuales 60–61: fecha no disponible. Colecciones no atómicas; no hay sincronización ni simulación.</text>
+</svg>

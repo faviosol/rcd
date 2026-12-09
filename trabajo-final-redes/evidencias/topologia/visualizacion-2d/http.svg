@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="2040" viewBox="0 0 1920 2040" role="img" aria-labelledby="title-http desc-http">
+<title id="title-http">Arquitectura HTTP y administración · RCD</title><desc id="desc-http">Instantánea IPv4. Alojamiento por contención; pertenencia por líneas; flujos configurados por flechas discontinuas. Ningún enlace demuestra conectividad.</desc>
+<metadata>{&quot;sources&quot;:[{&quot;kind&quot;:&quot;versioned-config&quot;,&quot;path&quot;:&quot;../../configuracion/servidor/docker/compose.yaml&quot;,&quot;sha256&quot;:&quot;ac66cecc72e0a96239b9e3dfc58eaf4e27e8bff4aa362b31d73820f8e37acfca&quot;},{&quot;kind&quot;:&quot;versioned-config&quot;,&quot;path&quot;:&quot;../../configuracion/servidor/nginx/rcd-http.conf&quot;,&quot;sha256&quot;:&quot;8a571ec0f4eb310998002e75b306676db75000cfe439586ba33fed56fc149289&quot;},{&quot;kind&quot;:&quot;versioned-config&quot;,&quot;path&quot;:&quot;../../configuracion/seguridad/netplan/00-installer-config.yaml&quot;,&quot;sha256&quot;:&quot;fadfe12dbac4e7973d8b838a00241f8fcc0effd4cf4d782cedd8bc193094c24d&quot;},{&quot;kind&quot;:&quot;manual-evidence&quot;,&quot;path&quot;:&quot;../../evidencias/topologia/60-descubrimiento-interfaces-y-rutas.png&quot;,&quot;sha256&quot;:&quot;27e4993c381d4701512600c18357a24fa96ac9a18428a6dc07c3ae3cb3814a2b&quot;,&quot;observedAt&quot;:null},{&quot;kind&quot;:&quot;manual-evidence&quot;,&quot;path&quot;:&quot;../../evidencias/topologia/61-descubrimiento-red-interna-docker.png&quot;,&quot;sha256&quot;:&quot;a213ea8a5705b9614d005f262bce563205a535cfe095fd1355f41557b83bc088&quot;,&quot;observedAt&quot;:null},{&quot;kind&quot;:&quot;collection&quot;,&quot;platform&quot;:&quot;ubuntu&quot;,&quot;collector&quot;:&quot;recolectar-ubuntu.py&quot;,&quot;observedAt&quot;:&quot;2026-12-09T02:52:06Z&quot;},{&quot;kind&quot;:&quot;collection&quot;,&quot;platform&quot;:&quot;windows&quot;,&quot;collector&quot;:&quot;recolectar-windows.ps1&quot;,&quot;observedAt&quot;:&quot;2026-12-09T02:46:17.6277924Z&quot;}],&quot;observations&quot;:{&quot;windows&quot;:&quot;2026-12-09T02:46:17.6277924Z&quot;,&quot;ubuntu&quot;:&quot;2026-12-09T02:52:06Z&quot;},&quot;queryStatuses&quot;:{&quot;windows&quot;:{&quot;adapters&quot;:{&quot;status&quot;:&quot;ok&quot;,&quot;observedAt&quot;:&quot;2026-12-09T02:46:17.6277924Z&quot;,&quot;command&quot;:[&quot;Get-NetIPAddress&quot;,&quot;-AddressFamily&quot;,&quot;IPv4&quot;,&quot;-IPAddress&quot;,&quot;192.168.56.1&quot;]},&quot;virtualbox&quot;:{&quot;status&quot;:&quot;ok&quot;,&quot;observedAt&quot;:&quot;2026-12-09T02:46:17.6277924Z&quot;,&quot;command&quot;:[&quot;VBoxManage&quot;,&quot;showvminfo&quot;,&quot;UBUNTU-HTTP-SERVER&quot;,&quot;--machinereadable&quot;]}},&quot;ubuntu&quot;:{&quot;interfaces&quot;:{&quot;status&quot;:&quot;ok&quot;,&quot;observedAt&quot;:&quot;2026-12-09T02:52:06Z&quot;,&quot;command&quot;:[&quot;ip&quot;,&quot;-j&quot;,&quot;addr&quot;]},&quot;routes&quot;:{&quot;status&quot;:&quot;ok&quot;,&quot;observedAt&quot;:&quot;2026-12-09T02:52:06Z&quot;,&quot;command&quot;:[&quot;ip&quot;,&quot;-j&quot;,&quot;route&quot;]},&quot;dockerNetwork&quot;:{&quot;status&quot;:&quot;ok&quot;,&quot;observedAt&quot;:&quot;2026-12-09T02:52:06Z&quot;,&quot;command&quot;:[&quot;docker&quot;,&quot;--host&quot;,&quot;unix:///var/run/docker.sock&quot;,&quot;network&quot;,&quot;inspect&quot;,&quot;--format&quot;,&quot;{\&quot;id\&quot;:{{json .Id}},\&quot;name\&quot;:{{json .Name}},\&quot;driver\&quot;:{{json .Driver}},\&quot;ipam\&quot;:[{{range $i,$c := .IPAM.Config}}{{if $i}},{{end}}{\&quot;Subnet\&quot;:{{json $c.Subnet}},\&quot;Gateway\&quot;:{{json $c.Gateway}}}{{end}}],\&quot;containers\&quot;:{ {{$first := true}}{{range $id,$c := .Containers}}{{if not $first}},{{end}}{{$first = false}}{{json $id}}:{\&quot;Name\&quot;:{{json $c.Name}},\&quot;IPv4Address\&quot;:{{json $c.IPv4Address}},\&quot;IPv6Address\&quot;:{{json $c.IPv6Address}}}{{end}} }}&quot;,&quot;rcd-http_default&quot;]},&quot;containers&quot;:{&quot;status&quot;:&quot;ok&quot;,&quot;observedAt&quot;:&quot;2026-12-09T02:52:06Z&quot;,&quot;command&quot;:[&quot;docker&quot;,&quot;--host&quot;,&quot;unix:///var/run/docker.sock&quot;,&quot;container&quot;,&quot;inspect&quot;],&quot;commands&quot;:[[&quot;docker&quot;,&quot;--host&quot;,&quot;unix:///var/run/docker.sock&quot;,&quot;container&quot;,&quot;inspect&quot;,&quot;--format&quot;,&quot;{\&quot;id\&quot;:{{json .Id}},\&quot;name\&quot;:{{json .Name}},\&quot;image\&quot;:{{json .Config.Image}},\&quot;status\&quot;:{{json .State.Status}},\&quot;project\&quot;:{{json (index .Config.Labels \&quot;com.docker.compose.project\&quot;)}},\&quot;service\&quot;:{{json (index .Config.Labels \&quot;com.docker.compose.service\&quot;)}},\&quot;ports\&quot;:{\&quot;80/tcp\&quot;:{{json (index .NetworkSettings.Ports \&quot;80/tcp\&quot;)}}},\&quot;networks\&quot;:{\&quot;rcd-http_default\&quot;:{{$n := index .NetworkSettings.Networks \&quot;rcd-http_default\&quot;}}{{if $n}}{\&quot;IPAddress\&quot;:{{json $n.IPAddress}},\&quot;IPPrefixLen\&quot;:{{json $n.IPPrefixLen}},\&quot;GlobalIPv6Address\&quot;:{{json $n.GlobalIPv6Address}},\&quot;GlobalIPv6PrefixLen\&quot;:{{json $n.GlobalIPv6PrefixLen}}}{{else}}null{{end}} }}&quot;,&quot;rcd-http-apache1-1&quot;],[&quot;docker&quot;,&quot;--host&quot;,&quot;unix:///var/run/docker.sock&quot;,&quot;container&quot;,&quot;inspect&quot;,&quot;--format&quot;,&quot;{\&quot;id\&quot;:{{json .Id}},\&quot;name\&quot;:{{json .Name}},\&quot;image\&quot;:{{json .Config.Image}},\&quot;status\&quot;:{{json .State.Status}},\&quot;project\&quot;:{{json (index .Config.Labels \&quot;com.docker.compose.project\&quot;)}},\&quot;service\&quot;:{{json (index .Config.Labels \&quot;com.docker.compose.service\&quot;)}},\&quot;ports\&quot;:{\&quot;80/tcp\&quot;:{{json (index .NetworkSettings.Ports \&quot;80/tcp\&quot;)}}},\&quot;networks\&quot;:{\&quot;rcd-http_default\&quot;:{{$n := index .NetworkSettings.Networks \&quot;rcd-http_default\&quot;}}{{if $n}}{\&quot;IPAddress\&quot;:{{json $n.IPAddress}},\&quot;IPPrefixLen\&quot;:{{json $n.IPPrefixLen}},\&quot;GlobalIPv6Address\&quot;:{{json $n.GlobalIPv6Address}},\&quot;GlobalIPv6PrefixLen\&quot;:{{json $n.GlobalIPv6PrefixLen}}}{{else}}null{{end}} }}&quot;,&quot;rcd-http-apache2-1&quot;],[&quot;docker&quot;,&quot;--host&quot;,&quot;unix:///var/run/docker.sock&quot;,&quot;container&quot;,&quot;inspect&quot;,&quot;--format&quot;,&quot;{\&quot;id\&quot;:{{json .Id}},\&quot;name\&quot;:{{json .Name}},\&quot;image\&quot;:{{json .Config.Image}},\&quot;status\&quot;:{{json .State.Status}},\&quot;project\&quot;:{{json (index .Config.Labels \&quot;com.docker.compose.project\&quot;)}},\&quot;service\&quot;:{{json (index .Config.Labels \&quot;com.docker.compose.service\&quot;)}},\&quot;ports\&quot;:{\&quot;80/tcp\&quot;:{{json (index .NetworkSettings.Ports \&quot;80/tcp\&quot;)}}},\&quot;networks\&quot;:{\&quot;rcd-http_default\&quot;:{{$n := index .NetworkSettings.Networks \&quot;rcd-http_default\&quot;}}{{if $n}}{\&quot;IPAddress\&quot;:{{json $n.IPAddress}},\&quot;IPPrefixLen\&quot;:{{json $n.IPPrefixLen}},\&quot;GlobalIPv6Address\&quot;:{{json $n.GlobalIPv6Address}},\&quot;GlobalIPv6PrefixLen\&quot;:{{json $n.GlobalIPv6PrefixLen}}}{{else}}null{{end}} }}&quot;,&quot;rcd-http-apache3-1&quot;]]},&quot;listeners&quot;:{&quot;status&quot;:&quot;ok&quot;,&quot;observedAt&quot;:&quot;2026-12-09T02:52:06Z&quot;,&quot;command&quot;:[&quot;ss&quot;,&quot;-H&quot;,&quot;-ltn&quot;]},&quot;ufw&quot;:{&quot;status&quot;:&quot;ok&quot;,&quot;observedAt&quot;:&quot;2026-12-09T02:52:07Z&quot;,&quot;command&quot;:[&quot;ufw&quot;,&quot;status&quot;,&quot;numbered&quot;]},&quot;services&quot;:{&quot;status&quot;:&quot;ok&quot;,&quot;observedAt&quot;:&quot;2026-12-09T02:52:07Z&quot;,&quot;command&quot;:[&quot;systemctl&quot;,&quot;show&quot;,&quot;--property=ActiveState&quot;,&quot;--value&quot;],&quot;commands&quot;:[[&quot;systemctl&quot;,&quot;show&quot;,&quot;--property=ActiveState&quot;,&quot;--value&quot;,&quot;nginx&quot;],[&quot;systemctl&quot;,&quot;show&quot;,&quot;--property=ActiveState&quot;,&quot;--value&quot;,&quot;docker&quot;],[&quot;systemctl&quot;,&quot;show&quot;,&quot;--property=ActiveState&quot;,&quot;--value&quot;,&quot;ssh&quot;],[&quot;systemctl&quot;,&quot;show&quot;,&quot;--property=ActiveState&quot;,&quot;--value&quot;,&quot;ufw&quot;]]}}},&quot;warnings&quot;:[]}</metadata>
+<defs><marker id="arrow-http" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#93521d"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;font-size:22px;fill:#203449}.heading{font-size:38px;font-weight:700}.subtitle{font-size:24px}.group-title{font-size:22px;font-weight:700}.node-title{font-size:25px;font-weight:700}.badge{font-size:22px;fill:#53667b}.edge-label{font-size:22px;fill:#703e16;paint-order:stroke;stroke:#fff;stroke-width:9px;stroke-linejoin:round}.note{font-size:22px}.observed{fill:#fff;stroke:#27808b}.declared{fill:#fff8ed;stroke:#a66b2d}</style>
+<rect width="1920" height="2040" fill="#f6f8fb"/>
+<text x="50" y="65" class="heading" >RCD / Arquitectura HTTP y administración</text>
+<text x="50" y="108" class="subtitle" >OBSERVACIÓN REAL · instantánea estática · IPv4</text>
+<text x="50" y="152" class="badge" >▣ Alojamiento por contención    ━ Pertenencia de red    ┄ Inferencia    ⇢ Comunicación configurada; no probada</text>
+<g data-group="ubuntu-http" data-kind="hosting"><rect x="410" y="225" width="1460" height="1500" rx="18" fill="#edf5f8" stroke="#9eafbf" stroke-width="2" /><text x="430" y="259" class="group-title" >UBUNTU · servicios y publicaciones del host</text></g>
+<g data-from="client" data-to="ufw" data-kind="communication" data-verified="false"><title>communication: client → ufw; configurado u observado; conectividad no probada</title><polyline points="360,410 450,410" fill="none" stroke="#93521d" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#arrow-http)"/>
+</g>
+<g data-from="ufw" data-to="ssh" data-kind="communication" data-verified="false"><title>communication: ufw → ssh; configurado u observado; conectividad no probada</title><polyline points="810,410 940,410" fill="none" stroke="#93521d" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#arrow-http)"/>
+<text x="875" y="396" class="edge-label" text-anchor="middle">TCP 22</text>
+</g>
+<g data-from="client" data-to="ufw" data-kind="communication" data-verified="false"><title>communication: client → ufw; configurado u observado; conectividad no probada</title><polyline points="360,635 450,635" fill="none" stroke="#93521d" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#arrow-http)"/>
+</g>
+<g data-from="ufw" data-to="http80" data-kind="communication" data-verified="false"><title>communication: ufw → http80; configurado u observado; conectividad no probada</title><polyline points="810,635 940,635" fill="none" stroke="#93521d" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#arrow-http)"/>
+<text x="875" y="621" class="edge-label" text-anchor="middle">TCP 80</text>
+</g>
+<g data-from="client" data-to="ufw" data-kind="communication" data-verified="false"><title>communication: client → ufw; configurado u observado; conectividad no probada</title><polyline points="360,870 450,870" fill="none" stroke="#93521d" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#arrow-http)"/>
+</g>
+<g data-from="ufw" data-to="tls" data-kind="communication" data-verified="false"><title>communication: ufw → tls; configurado u observado; conectividad no probada</title><polyline points="810,870 940,870" fill="none" stroke="#93521d" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#arrow-http)"/>
+<text x="875" y="856" class="edge-label" text-anchor="middle">TCP 443</text>
+</g>
+<g data-from="http80" data-to="redirect" data-kind="communication" data-verified="false"><title>communication: http80 → redirect; configurado u observado; conectividad no probada</title><polyline points="1340,635 1420,635" fill="none" stroke="#93521d" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#arrow-http)"/>
+<text x="1380" y="621" class="edge-label" text-anchor="middle">301</text>
+</g>
+<g data-from="tls" data-to="publication-0" data-kind="communication" data-verified="false"><title>communication: tls → publication-0; configurado u observado; conectividad no probada</title><polyline points="1140,970 1140,1040 670,1040 670,1130" fill="none" stroke="#93521d" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#arrow-http)"/>
+<text x="682" y="1071" class="edge-label" >/apache1/</text>
+</g>
+<g data-from="publication-0" data-to="apache-0" data-kind="communication" data-verified="false"><title>communication: publication-0 → apache-0; configurado u observado; conectividad no probada</title><polyline points="670,1330 670,1410" fill="none" stroke="#93521d" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#arrow-http)"/>
+<text x="682" y="1356" class="edge-label" >Docker</text>
+</g>
+<g data-from="tls" data-to="publication-1" data-kind="communication" data-verified="false"><title>communication: tls → publication-1; configurado u observado; conectividad no probada</title><polyline points="1140,970 1140,1040 1130,1040 1130,1130" fill="none" stroke="#93521d" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#arrow-http)"/>
+<text x="1142" y="1071" class="edge-label" >/apache2/</text>
+</g>
+<g data-from="publication-1" data-to="apache-1" data-kind="communication" data-verified="false"><title>communication: publication-1 → apache-1; configurado u observado; conectividad no probada</title><polyline points="1130,1330 1130,1410" fill="none" stroke="#93521d" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#arrow-http)"/>
+<text x="1142" y="1356" class="edge-label" >Docker</text>
+</g>
+<g data-from="tls" data-to="publication-2" data-kind="communication" data-verified="false"><title>communication: tls → publication-2; configurado u observado; conectividad no probada</title><polyline points="1140,970 1140,1040 1590,1040 1590,1130" fill="none" stroke="#93521d" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#arrow-http)"/>
+<text x="1602" y="1071" class="edge-label" >/apache3/</text>
+</g>
+<g data-from="publication-2" data-to="apache-2" data-kind="communication" data-verified="false"><title>communication: publication-2 → apache-2; configurado u observado; conectividad no probada</title><polyline points="1590,1330 1590,1410" fill="none" stroke="#93521d" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#arrow-http)"/>
+<text x="1602" y="1356" class="edge-label" >Docker</text>
+</g>
+<g data-node="client" data-source="/observed/windows/adapters"><title>/observed/windows/adapters</title><rect class="declared" x="60" y="330" width="300" height="620" rx="12" stroke-width="2"/>
+<text x="78" y="365" class="node-title" >Cliente Windows</text>
+<text x="78" y="403" class="" >192.168.56.1/24</text>
+<text x="78" y="432" class="" ></text>
+<text x="78" y="461" class="" >Tres caminos:</text>
+<text x="78" y="490" class="" >SSH · administración</text>
+<text x="78" y="519" class="" >HTTP · redirección</text>
+<text x="78" y="548" class="" >HTTPS · aplicación</text>
+<text x="78" y="577" class="" ></text>
+<text x="78" y="606" class="" >Cliente lógico;</text>
+<text x="78" y="635" class="" >ejecución no observada</text>
+</g>
+<g data-node="ufw" data-source="/observed/ubuntu/firewall"><title>/observed/ubuntu/firewall</title><rect class="observed" x="450" y="330" width="360" height="620" rx="12" stroke-width="2"/>
+<text x="468" y="365" class="node-title" >UFW · filtro de entrada</text>
+<text x="468" y="403" class="" >Estado: active</text>
+<text x="468" y="432" class="" ></text>
+<text x="468" y="461" class="" >22/tcp on enp0s8 · ALLOW</text>
+<text x="468" y="490" class="" >IN</text>
+<text x="468" y="519" class="" >Origen: 192.168.56.1</text>
+<text x="468" y="548" class="" ></text>
+<text x="468" y="577" class="" >80/tcp on enp0s8 · ALLOW</text>
+<text x="468" y="606" class="" >IN</text>
+<text x="468" y="635" class="" >Origen: 192.168.56.0/24</text>
+<text x="468" y="664" class="" ></text>
+<text x="468" y="693" class="" >443/tcp on enp0s8 · ALLOW</text>
+<text x="468" y="722" class="" >IN</text>
+<text x="468" y="751" class="" >Origen: 192.168.56.0/24</text>
+<text x="468" y="780" class="" ></text>
+<text x="468" y="809" class="" >Reglas observadas;</text>
+<text x="468" y="838" class="" >tránsito no comprobado</text>
+</g>
+<g data-node="ssh" data-source="/observed/ubuntu/services/ssh"><title>/observed/ubuntu/services/ssh</title><rect class="observed" x="940" y="330" width="400" height="170" rx="12" stroke-width="2"/>
+<text x="958" y="365" class="node-title" >SSH · administración</text>
+<text x="958" y="403" class="" >Servicio: active</text>
+<text x="958" y="432" class="" >0.0.0.0:22 · :::22</text>
+<text x="958" y="461" class="" >No pasa por Nginx</text>
+</g>
+<g data-node="http80" data-source="/observed/ubuntu/listeners + configuración declarada"><title>/observed/ubuntu/listeners + configuración declarada</title><rect class="observed" x="940" y="550" width="400" height="195" rx="12" stroke-width="2"/>
+<text x="958" y="585" class="node-title" >Nginx · HTTP :80</text>
+<text x="958" y="623" class="" >0.0.0.0:80</text>
+<text x="958" y="652" class="" >Servicio: active</text>
+<text x="958" y="681" class="" >Configurado: respuesta 301</text>
+<text x="958" y="710" class="" >Sin proxy hacia Apache</text>
+</g>
+<g data-node="redirect" data-source="configuración declarada de Nginx"><title>configuración declarada de Nginx</title><rect class="declared" x="1420" y="550" width="410" height="195" rx="12" stroke-width="2"/>
+<text x="1438" y="585" class="node-title" >Respuesta al cliente</text>
+<text x="1438" y="623" class="" >301 · Location:</text>
+<text x="1438" y="652" class="" >https://192.168.56.10$request</text>
+<text x="1438" y="681" class="" >_uri</text>
+<text x="1438" y="710" class="" >El cliente debe iniciar HTTPS</text>
+</g>
+<g data-node="tls" data-source="configuración declarada de Nginx"><title>configuración declarada de Nginx</title><rect class="declared" x="940" y="780" width="400" height="190" rx="12" stroke-width="2"/>
+<text x="958" y="815" class="node-title" >Nginx · HTTPS :443</text>
+<text x="958" y="853" class="" >0.0.0.0:443</text>
+<text x="958" y="882" class="" >Terminación TLS configurada</text>
+<text x="958" y="911" class="" >TLSv1.2 TLSv1.3</text>
+<text x="958" y="940" class="" >Después: proxy HTTP interno</text>
+</g>
+<g data-node="publication-0" data-source="/observed/ubuntu/containers/0/publishedPorts"><title>/observed/ubuntu/containers/0/publishedPorts</title><rect class="observed" x="470" y="1130" width="400" height="200" rx="12" stroke-width="2"/>
+<text x="488" y="1165" class="node-title" >Publicación loopback</text>
+<text x="488" y="1203" class="" >Destino declarado:</text>
+<text x="488" y="1232" class="" >127.0.0.1:8081</text>
+<text x="488" y="1261" class="" >Observado: 127.0.0.1:8081</text>
+<text x="488" y="1290" class="" >Escucha: observada</text>
+</g>
+<g data-node="apache-0" data-source="/observed/ubuntu/containers/0"><title>/observed/ubuntu/containers/0</title><rect class="observed" x="470" y="1410" width="400" height="220" rx="12" stroke-width="2"/>
+<text x="488" y="1445" class="node-title" >Apache · apache1</text>
+<text x="488" y="1483" class="" >rcd-http-apache1-1</text>
+<text x="488" y="1512" class="" >172.18.0.3/16</text>
+<text x="488" y="1541" class="" >Puerto interno: 80 / tcp</text>
+<text x="488" y="1570" class="" >Imagen: httpd:2.4.71</text>
+</g>
+<g data-node="publication-1" data-source="/observed/ubuntu/containers/1/publishedPorts"><title>/observed/ubuntu/containers/1/publishedPorts</title><rect class="observed" x="930" y="1130" width="400" height="200" rx="12" stroke-width="2"/>
+<text x="948" y="1165" class="node-title" >Publicación loopback</text>
+<text x="948" y="1203" class="" >Destino declarado:</text>
+<text x="948" y="1232" class="" >127.0.0.1:8082</text>
+<text x="948" y="1261" class="" >Observado: 127.0.0.1:8082</text>
+<text x="948" y="1290" class="" >Escucha: observada</text>
+</g>
+<g data-node="apache-1" data-source="/observed/ubuntu/containers/1"><title>/observed/ubuntu/containers/1</title><rect class="observed" x="930" y="1410" width="400" height="220" rx="12" stroke-width="2"/>
+<text x="948" y="1445" class="node-title" >Apache · apache2</text>
+<text x="948" y="1483" class="" >rcd-http-apache2-1</text>
+<text x="948" y="1512" class="" >172.18.0.4/16</text>
+<text x="948" y="1541" class="" >Puerto interno: 80 / tcp</text>
+<text x="948" y="1570" class="" >Imagen: httpd:2.4.71</text>
+</g>
+<g data-node="publication-2" data-source="/observed/ubuntu/containers/2/publishedPorts"><title>/observed/ubuntu/containers/2/publishedPorts</title><rect class="observed" x="1390" y="1130" width="400" height="200" rx="12" stroke-width="2"/>
+<text x="1408" y="1165" class="node-title" >Publicación loopback</text>
+<text x="1408" y="1203" class="" >Destino declarado:</text>
+<text x="1408" y="1232" class="" >127.0.0.1:8083</text>
+<text x="1408" y="1261" class="" >Observado: 127.0.0.1:8083</text>
+<text x="1408" y="1290" class="" >Escucha: observada</text>
+</g>
+<g data-node="apache-2" data-source="/observed/ubuntu/containers/2"><title>/observed/ubuntu/containers/2</title><rect class="observed" x="1390" y="1410" width="400" height="220" rx="12" stroke-width="2"/>
+<text x="1408" y="1445" class="node-title" >Apache · apache3</text>
+<text x="1408" y="1483" class="" >rcd-http-apache3-1</text>
+<text x="1408" y="1512" class="" >172.18.0.2/16</text>
+<text x="1408" y="1541" class="" >Puerto interno: 80 / tcp</text>
+<text x="1408" y="1570" class="" >Imagen: httpd:2.4.71</text>
+</g>
+<path d="M 50 1740 H 1870" stroke="#b5c4d2"/>
+<text x="50" y="1770" class="node-title" >Sin pruebas de conectividad · las flechas representan intención/configuración, nunca tráfico verificado.</text>
+<text x="50" y="1810" class="note" >Configuración declarada: redirección, TLS y proxy desde rcd-http.conf; no es una lectura de Nginx desplegado.</text>
+<text x="50" y="1844" class="note" >Sin pruebas de conectividad, validación de certificados ni atribución de procesos a las escuchas.</text>
+<text x="50" y="1878" class="note" >Docker publica en loopback del host y reenvía a Apache :80. TLS termina en Nginx, no en Apache.</text>
+<text x="50" y="1912" class="note" >Windows: 2026-12-09 02:46:17 UTC · Ubuntu: 2026-12-09 02:52:06 UTC</text>
+<text x="50" y="1946" class="note" >Modelo generado: 2026-12-09 02:54:54 UTC · SHA-256 y fechas por consulta en HTML y metadatos SVG.</text>
+<text x="50" y="1980" class="note" >Fuentes: recolectar-windows.ps1 · recolectar-ubuntu.py · configuración versionada: nginx/rcd-http.conf.</text>
+<text x="50" y="2014" class="note" >Capturas manuales 60–61: fecha no disponible. Colecciones no atómicas; no hay sincronización ni simulación.</text>
+</svg>

@@ -1,0 +1,548 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1078.55 -98 2157.1 1404" style="background: transparent;">
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/>
+  </marker>
+  <filter id="node-shadow" x="-10%" y="-10%" width="120%" height="120%">
+    <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#101828" flood-opacity="0.06"/>
+  </filter>
+</defs>
+<style>
+  .node-label { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 600; fill: #0f172a; }
+  .node-label-bold { font-weight: 700; }
+  .node-label-secondary { font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; font-size: 10px; font-weight: 400; fill: #64748b; }
+  .node-icon { color: #64748b; }
+  .subgraph-label { font-family: system-ui, -apple-system, sans-serif; font-size: 11px; font-weight: 700; fill: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+  .link-label { font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; font-size: 10px; fill: #64748b; }
+  .port-label-text { font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; }
+  .ha-hull-label { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 600; }
+</style>
+<g class="subgraph" data-id="docker-services">
+  <rect x="-623.5" y="1052" width="917.9" height="156" rx="12" ry="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="3"/>
+  <text x="-613.5" y="1072" class="subgraph-label" text-anchor="start" fill="#64748b">Contenedores del proyecto RCD</text>
+</g>
+<g class="subgraph" data-id="ubuntu-services">
+  <rect x="-980.55" y="556" width="1961.1" height="376" rx="12" ry="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="3"/>
+  <text x="-970.55" y="576" class="subgraph-label" text-anchor="start" fill="#64748b">VM Ubuntu Server</text>
+</g>
+<g class="subgraph" data-id="windows-host">
+  <rect x="-178.9" y="0" width="357.8" height="256" rx="12" ry="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="3"/>
+  <text x="-168.9" y="20" class="subgraph-label" text-anchor="start" fill="#64748b">Anfitrión físico Windows</text>
+</g>
+<g class="link-group" data-link-id="link-1" data-link-from="ubuntu:port-mig-mxfi37ss-1" data-link-to="interface-enp0s3:port-mig-mxfi37ss-2">
+  <path class="link" d="M -158.1500000000001 678 L -158.1500000000001 685 Q -158.1500000000001 691 -153.9073593128808 695.2426406871193 L -153.39264068711938 695.7573593128807 Q -149.1500000000001 700 -143.1500000000001 700 L 699.6499999999999 700 Q 705.6499999999999 700 709.8926406871192 704.2426406871193 L 710.4073593128805 704.7573593128807 Q 714.6499999999999 709 714.6499999999999 715 L 714.6499999999999 726" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-dasharray="5 3" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M -158.1500000000001 678 L -158.1500000000001 685 Q -158.1500000000001 691 -153.9073593128808 695.2426406871193 L -153.39264068711938 695.7573593128807 Q -149.1500000000001 700 -143.1500000000001 700 L 699.6499999999999 700 Q 705.6499999999999 700 709.8926406871192 704.2426406871193 L 710.4073593128805 704.7573593128807 Q 714.6499999999999 709 714.6499999999999 715 L 714.6499999999999 726" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="278.2499999999999" y="692" class="link-label" text-anchor="middle">interfaz de Ubuntu</text>
+</g>
+<g class="link-group" data-link-id="link-2" data-link-from="ubuntu:port-mig-mxfi37ss-3" data-link-to="interface-enp0s8:port-mig-mxfi37ss-4">
+  <path class="link" d="M -64.35000000000008 658 C 150.86999999999995 658 79.12999999999994 648 294.34999999999997 648" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="0.45" stroke-linecap="round" stroke-dasharray="5 3" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M -64.35000000000008 658 C 150.86999999999995 658 79.12999999999994 648 294.34999999999997 648" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="114.99999999999994" y="645" class="link-label" text-anchor="middle">interfaz de Ubuntu</text>
+</g>
+<g class="link-group" data-link-id="link-3" data-link-from="ubuntu:port-mig-mxfi37ss-5" data-link-to="interface-lo:port-mig-mxfi37ss-6">
+  <path class="link" d="M -198.1500000000001 678 L -193.0499999999999 724" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-dasharray="5 3" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M -198.1500000000001 678 L -193.0499999999999 724" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="-195.6" y="693" class="link-label" text-anchor="middle">interfaz de Ubuntu</text>
+</g>
+<g class="link-group" data-link-id="link-4" data-link-from="windows:port-mig-mxfi37ss-7" data-link-to="virtualbox:port-mig-mxfi37ss-8">
+  <path class="link" d="M -10 120 L -10 124.5 Q -10 129 -6.818019484660536 132.18198051533946 L -5.242640687119285 133.7573593128807 Q -1 138 5 138 L 125.9 138 Q 131.9 138 136.1426406871193 142.2426406871193 L 136.65735931288071 142.7573593128807 Q 140.9 147 140.9 153 L 140.9 164" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-dasharray="5 3" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M -10 120 L -10 124.5 Q -10 129 -6.818019484660536 132.18198051533946 L -5.242640687119285 133.7573593128807 Q -1 138 5 138 L 125.9 138 Q 131.9 138 136.1426406871193 142.2426406871193 L 136.65735931288071 142.7573593128807 Q 140.9 147 140.9 153 L 140.9 164" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="65.45" y="130" class="link-label" text-anchor="middle">alojamiento configurado</text>
+</g>
+<g class="link-group" data-link-id="link-5" data-link-from="virtualbox:port-mig-mxfi37ss-9" data-link-to="ubuntu:port-mig-mxfi37ss-a">
+  <path class="link" d="M -140.9 224 L -176.65735931288071 259.75735931288074 Q -180.9 264 -180.9 270 L -180.9 583 Q -180.9 589 -176.65735931288071 593.2426406871193 L -176.1426406871193 593.7573593128807 Q -171.9 598 -165.9 598 L -116.35000000000008 598 Q -110.35000000000008 598 -104.98343685400059 600.6832815729997 L -70.35000000000008 618" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-dasharray="5 3" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M -140.9 224 L -176.65735931288071 259.75735931288074 Q -180.9 264 -180.9 270 L -180.9 583 Q -180.9 589 -176.65735931288071 593.2426406871193 L -176.1426406871193 593.7573593128807 Q -171.9 598 -165.9 598 L -116.35000000000008 598 Q -110.35000000000008 598 -104.98343685400059 600.6832815729997 L -70.35000000000008 618" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="-180.9" y="353.5" class="link-label" text-anchor="middle">alojamiento configurado; VBox sin verificar</text>
+</g>
+<g class="link-group" data-link-id="link-6" data-link-from="windows:port-mig-mxfi37ss-b" data-link-to="network-host-only:port-mig-mxfi37ss-c">
+  <path class="link" d="M 10 120 L 10 335 Q 10 341 14.242640687119284 345.24264068711926 L 14.757359312880716 345.75735931288074 Q 19 350 25 350 L 152.85000000000002 350 Q 158.85000000000002 350 163.0926406871193 354.24264068711926 L 163.60735931288073 354.75735931288074 Q 167.85000000000002 359 167.85000000000002 365 L 167.85000000000002 376" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="1" stroke-linecap="round" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M 10 120 L 10 335 Q 10 341 14.242640687119284 345.24264068711926 L 14.757359312880716 345.75735931288074 Q 19 350 25 350 L 152.85000000000002 350 Q 158.85000000000002 350 163.0926406871193 354.24264068711926 L 163.60735931288073 354.75735931288074 Q 167.85000000000002 359 167.85000000000002 365 L 167.85000000000002 376" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="88.92500000000001" y="342" class="link-label" text-anchor="middle">adaptador Host-Only esperado</text>
+</g>
+<g class="link-group" data-link-id="link-7" data-link-from="network-host-only:port-mig-mxfi37ss-d" data-link-to="interface-enp0s8:port-mig-mxfi37ss-e">
+  <path class="link" d="M 20 436 L 20 575 Q 20 581 24.242640687119284 585.2426406871193 L 24.757359312880716 585.7573593128807 Q 29 590 35 590 L 285.34999999999997 590 Q 291.34999999999997 590 295.59264068711923 594.2426406871193 L 296.1073593128807 594.7573593128807 Q 300.34999999999997 599 300.34999999999997 605 L 300.34999999999997 616" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="1" stroke-linecap="round" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M 20 436 L 20 575 Q 20 581 24.242640687119284 585.2426406871193 L 24.757359312880716 585.7573593128807 Q 29 590 35 590 L 285.34999999999997 590 Q 291.34999999999997 590 295.59264068711923 594.2426406871193 L 296.1073593128807 594.7573593128807 Q 300.34999999999997 599 300.34999999999997 605 L 300.34999999999997 616" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="160.17499999999998" y="582" class="link-label" text-anchor="middle">red de laboratorio configurada</text>
+</g>
+<g class="link-group" data-link-id="link-8" data-link-from="network-nat:port-mig-mxfi37ss-f" data-link-to="interface-enp0s3:port-mig-mxfi37ss-g">
+  <path class="link" d="M 617.5 1100 L 615.5 1098 Q 613.5 1096 613.5 1093.1715728752538 L 613.5 1089 Q 613.5 1083 617.7426406871193 1078.7573593128807 L 618.2573593128807 1078.2426406871193 Q 622.5 1074 628.5 1074 L 695.6499999999999 1074 Q 701.6499999999999 1074 705.8926406871192 1069.7573593128807 L 706.4073593128805 1069.2426406871193 Q 710.6499999999999 1065 710.6499999999999 1059 L 710.6499999999999 796.8284271247462 Q 710.6499999999999 794 712.6499999999999 792 L 714.6499999999999 790" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="1" stroke-linecap="round" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M 617.5 1100 L 615.5 1098 Q 613.5 1096 613.5 1093.1715728752538 L 613.5 1089 Q 613.5 1083 617.7426406871193 1078.7573593128807 L 618.2573593128807 1078.2426406871193 Q 622.5 1074 628.5 1074 L 695.6499999999999 1074 Q 701.6499999999999 1074 705.8926406871192 1069.7573593128807 L 706.4073593128805 1069.2426406871193 Q 710.6499999999999 1065 710.6499999999999 1059 L 710.6499999999999 796.8284271247462 Q 710.6499999999999 794 712.6499999999999 792 L 714.6499999999999 790" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="662.0749999999999" y="1066" class="link-label" text-anchor="middle">interfaz NAT esperada</text>
+</g>
+<g class="link-group" data-link-id="link-9" data-link-from="ubuntu:port-mig-mxfi37ss-h" data-link-to="nginx:port-mig-mxfi37ss-i">
+  <path class="link" d="M -64.35000000000008 638 C -37.950000000000045 638 -46.75000000000006 648 -20.350000000000023 648" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="0.45" stroke-linecap="round" stroke-dasharray="5 3" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M -64.35000000000008 638 C -37.950000000000045 638 -46.75000000000006 648 -20.350000000000023 648" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="-42.35000000000005" y="635" class="link-label" text-anchor="middle">alojamiento de servicio nativo</text>
+</g>
+<g class="link-group" data-link-id="link-10" data-link-from="ubuntu:port-mig-mxfi37ss-j" data-link-to="docker:port-mig-mxfi37ss-k">
+  <path class="link" d="M -178.1500000000001 678 L -178.1500000000001 699 Q -178.1500000000001 705 -173.9073593128808 709.2426406871193 L -173.39264068711938 709.7573593128807 Q -169.1500000000001 714 -163.1500000000001 714 L 511.20025253169405 714 Q 516.1499999999999 714 519.6499999999999 717.5 L 520.675126265847 718.5251262658471 Q 523.1499999999999 721 523.1499999999999 724.5 L 523.1499999999999 728" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-dasharray="5 3" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M -178.1500000000001 678 L -178.1500000000001 699 Q -178.1500000000001 705 -173.9073593128808 709.2426406871193 L -173.39264068711938 709.7573593128807 Q -169.1500000000001 714 -163.1500000000001 714 L 511.20025253169405 714 Q 516.1499999999999 714 519.6499999999999 717.5 L 520.675126265847 718.5251262658471 Q 523.1499999999999 721 523.1499999999999 724.5 L 523.1499999999999 728" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="36.439999999999884" y="706" class="link-label" text-anchor="middle">alojamiento de servicio nativo</text>
+</g>
+<g class="link-group" data-link-id="link-11" data-link-from="ubuntu:port-mig-mxfi37ss-l" data-link-to="ssh:port-mig-mxfi37ss-m">
+  <path class="link" d="M -311.9500000000001 648 C -338.35000000000014 648 -329.5500000000001 648 -355.95000000000016 648" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="0.45" stroke-linecap="round" stroke-dasharray="5 3" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M -311.9500000000001 648 C -338.35000000000014 648 -329.5500000000001 648 -355.95000000000016 648" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="-333.95000000000016" y="640" class="link-label" text-anchor="middle">alojamiento de servicio nativo</text>
+</g>
+<g class="link-group" data-link-id="link-12" data-link-from="ubuntu:port-mig-mxfi37ss-n" data-link-to="ufw:port-mig-mxfi37ss-o">
+  <path class="link" d="M -218.1500000000001 678 L -218.1500000000001 682.5 Q -218.1500000000001 687 -221.33198051533955 690.1819805153394 L -222.9073593128808 691.7573593128807 Q -227.1500000000001 696 -233.1500000000001 696 L -461.94999999999993 696 Q -467.94999999999993 696 -472.1926406871192 700.2426406871193 L -472.70735931288067 700.7573593128807 Q -476.94999999999993 705 -476.94999999999993 711 L -476.94999999999993 728" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-dasharray="5 3" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M -218.1500000000001 678 L -218.1500000000001 682.5 Q -218.1500000000001 687 -221.33198051533955 690.1819805153394 L -222.9073593128808 691.7573593128807 Q -227.1500000000001 696 -233.1500000000001 696 L -461.94999999999993 696 Q -467.94999999999993 696 -472.1926406871192 700.2426406871193 L -472.70735931288067 700.7573593128807 Q -476.94999999999993 705 -476.94999999999993 711 L -476.94999999999993 728" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="-347.55" y="688" class="link-label" text-anchor="middle">alojamiento de servicio nativo</text>
+</g>
+<g class="link-group" data-link-id="link-13" data-link-from="network-host-only:port-mig-mxfi37ss-p" data-link-to="nginx:port-mig-mxfi37ss-q">
+  <path class="link" d="M 0 436 L -14.350000000000023 616" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="1" stroke-linecap="round" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M 0 436 L -14.350000000000023 616" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="-7.175000000000011" y="518" class="link-label" text-anchor="middle">comunicación configurada HTTP/HTTPS; no sondeo</text>
+</g>
+<g class="link-group" data-link-id="link-14" data-link-from="network-host-only:port-mig-mxfi37ss-r" data-link-to="ssh:port-mig-mxfi37ss-s">
+  <path class="link" d="M -20 436 L -20 575 Q -20 581 -24.242640687119284 585.2426406871193 L -24.757359312880716 585.7573593128807 Q -29 590 -35 590 L -346.95000000000016 590 Q -352.95000000000016 590 -357.1926406871194 594.2426406871193 L -357.7073593128809 594.7573593128807 Q -361.95000000000016 599 -361.95000000000016 605 L -361.95000000000016 616" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="1" stroke-linecap="round" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M -20 436 L -20 575 Q -20 581 -24.242640687119284 585.2426406871193 L -24.757359312880716 585.7573593128807 Q -29 590 -35 590 L -346.95000000000016 590 Q -352.95000000000016 590 -357.1926406871194 594.2426406871193 L -357.7073593128809 594.7573593128807 Q -361.95000000000016 599 -361.95000000000016 605 L -361.95000000000016 616" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="-190.97500000000008" y="582" class="link-label" text-anchor="middle">administración SSH configurada; no sondeo</text>
+</g>
+<g class="link-group" data-link-id="link-15" data-link-from="docker:port-mig-mxfi37ss-t" data-link-to="docker-bridge:port-mig-mxfi37ss-u">
+  <path class="link" d="M 600.8999999999999 788 L 600.8999999999999 795 Q 600.8999999999999 801 596.6573593128805 805.2426406871193 L 596.1426406871192 805.7573593128807 Q 591.8999999999999 810 585.8999999999999 810 L 148.20000000000002 810 Q 142.20000000000002 810 137.95735931288073 814.2426406871193 L 137.4426406871193 814.7573593128807 Q 133.20000000000002 819 133.20000000000002 825 L 133.20000000000002 836" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-dasharray="5 3" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M 600.8999999999999 788 L 600.8999999999999 795 Q 600.8999999999999 801 596.6573593128805 805.2426406871193 L 596.1426406871192 805.7573593128807 Q 591.8999999999999 810 585.8999999999999 810 L 148.20000000000002 810 Q 142.20000000000002 810 137.95735931288073 814.2426406871193 L 137.4426406871193 814.7573593128807 Q 133.20000000000002 819 133.20000000000002 825 L 133.20000000000002 836" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="367.04999999999995" y="802" class="link-label" text-anchor="middle">red bridge administrada</text>
+</g>
+<g class="link-group" data-link-id="link-16" data-link-from="docker:port-mig-mxfi37ss-v" data-link-to="container-apache1:port-mig-mxfi37ss-w">
+  <path class="link" d="M 560.8999999999999 788 L 560.8999999999999 1071 Q 560.8999999999999 1077 556.6573593128805 1081.2426406871193 L 556.1426406871192 1081.7573593128807 Q 551.8999999999999 1086 545.8999999999999 1086 L -428.85 1086 Q -434.85 1086 -439.0926406871193 1090.2426406871193 L -439.60735931288076 1090.7573593128807 Q -443.85 1095 -443.85 1101 L -443.85 1112" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-dasharray="5 3" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M 560.8999999999999 788 L 560.8999999999999 1071 Q 560.8999999999999 1077 556.6573593128805 1081.2426406871193 L 556.1426406871192 1081.7573593128807 Q 551.8999999999999 1086 545.8999999999999 1086 L -428.85 1086 Q -434.85 1086 -439.0926406871193 1090.2426406871193 L -439.60735931288076 1090.7573593128807 Q -443.85 1095 -443.85 1101 L -443.85 1112" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="58.52499999999992" y="1078" class="link-label" text-anchor="middle">alojamiento en Docker</text>
+</g>
+<g class="link-group" data-link-id="link-17" data-link-from="docker-bridge:port-mig-mxfi37ss-x" data-link-to="container-apache1:port-mig-mxfi37ss-y">
+  <path class="link" d="M -20 900 L -20 1077 Q -20 1083 -24.242640687119284 1087.2426406871193 L -24.757359312880716 1087.7573593128807 Q -29 1092 -35 1092 L -448.85 1092 Q -454.85 1092 -459.0926406871193 1096.2426406871193 L -459.96091270347404 1097.110912703474 Q -463.85 1101 -463.85 1106.5 L -463.85 1112" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="0.45" stroke-linecap="round" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M -20 900 L -20 1077 Q -20 1083 -24.242640687119284 1087.2426406871193 L -24.757359312880716 1087.7573593128807 Q -29 1092 -35 1092 L -448.85 1092 Q -454.85 1092 -459.0926406871193 1096.2426406871193 L -459.96091270347404 1097.110912703474 Q -463.85 1101 -463.85 1106.5 L -463.85 1112" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="-241.925" y="1084" class="link-label" text-anchor="middle">conexión bridge esperada</text>
+</g>
+<g class="link-group" data-link-id="link-18" data-link-from="nginx:port-mig-mxfi37ss-z" data-link-to="binding-apache1:port-mig-mxfi37ss-10">
+  <path class="link" d="M 95 680 L 95 691 Q 95 697 90.75735931288071 701.2426406871193 L 90.24264068711929 701.7573593128807 Q 86 706 80 706 L -653.45 706 Q -659.45 706 -663.6926406871194 710.2426406871193 L -664.5609127034741 711.110912703474 Q -668.45 715 -668.45 720.5 L -668.45 726" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-dasharray="5 3" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M 95 680 L 95 691 Q 95 697 90.75735931288071 701.2426406871193 L 90.24264068711929 701.7573593128807 Q 86 706 80 706 L -653.45 706 Q -659.45 706 -663.6926406871194 710.2426406871193 L -664.5609127034741 711.110912703474 Q -668.45 715 -668.45 720.5 L -668.45 726" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="-286.725" y="698" class="link-label" text-anchor="middle">proxy_pass 127.0.0.1:8081; comunicación configurada</text>
+</g>
+<g class="link-group" data-link-id="link-19" data-link-from="interface-lo:port-mig-mxfi37ss-11" data-link-to="binding-apache1:port-mig-mxfi37ss-12">
+  <path class="link" d="M -426.9499999999999 758 C -568.25 758 -521.15 758 -662.45 758" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="0.45" stroke-linecap="round" stroke-dasharray="5 3" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M -426.9499999999999 758 C -568.25 758 -521.15 758 -662.45 758" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="-544.6999999999999" y="750" class="link-label" text-anchor="middle">publicación configurada sobre loopback</text>
+</g>
+<g class="link-group" data-link-id="link-20" data-link-from="binding-apache1:port-mig-mxfi37ss-13" data-link-to="container-apache1:port-mig-mxfi37ss-14">
+  <path class="link" d="M -668.45 790 L -668.45 1071 Q -668.45 1077 -664.2073593128807 1081.2426406871193 L -663.6926406871194 1081.7573593128807 Q -659.45 1086 -653.45 1086 L -498.85 1086 Q -492.85 1086 -488.60735931288076 1090.2426406871193 L -488.0926406871193 1090.7573593128807 Q -483.85 1095 -483.85 1101 L -483.85 1112" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="1" stroke-linecap="round" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M -668.45 790 L -668.45 1071 Q -668.45 1077 -664.2073593128807 1081.2426406871193 L -663.6926406871194 1081.7573593128807 Q -659.45 1086 -653.45 1086 L -498.85 1086 Q -492.85 1086 -488.60735931288076 1090.2426406871193 L -488.0926406871193 1090.7573593128807 Q -483.85 1095 -483.85 1101 L -483.85 1112" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="-576.1500000000001" y="1078" class="link-label" text-anchor="middle">mapeo de puerto esperado</text>
+</g>
+<g class="link-group" data-link-id="link-21" data-link-from="docker:port-mig-mxfi37ss-15" data-link-to="container-apache2:port-mig-mxfi37ss-16">
+  <path class="link" d="M 580.8999999999999 788 L 580.8999999999999 1065 Q 580.8999999999999 1071 576.6573593128805 1075.2426406871193 L 576.1426406871192 1075.7573593128807 Q 571.8999999999999 1080 565.8999999999999 1080 L -129.54999999999995 1080 Q -135.54999999999995 1080 -139.79264068711925 1084.2426406871193 L -140.30735931288066 1084.7573593128807 Q -144.54999999999995 1089 -144.54999999999995 1095 L -144.54999999999995 1112" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-dasharray="5 3" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M 580.8999999999999 788 L 580.8999999999999 1065 Q 580.8999999999999 1071 576.6573593128805 1075.2426406871193 L 576.1426406871192 1075.7573593128807 Q 571.8999999999999 1080 565.8999999999999 1080 L -129.54999999999995 1080 Q -135.54999999999995 1080 -139.79264068711925 1084.2426406871193 L -140.30735931288066 1084.7573593128807 Q -144.54999999999995 1089 -144.54999999999995 1095 L -144.54999999999995 1112" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="218.17499999999995" y="1072" class="link-label" text-anchor="middle">alojamiento en Docker</text>
+</g>
+<g class="link-group" data-link-id="link-22" data-link-from="docker-bridge:port-mig-mxfi37ss-17" data-link-to="container-apache2:port-mig-mxfi37ss-18">
+  <path class="link" d="M 0 900 L 0 1083 Q 0 1089 -4.242640687119285 1093.2426406871193 L -4.757359312880715 1093.7573593128807 Q -9 1098 -15 1098 L -152.6002525316941 1098 Q -157.54999999999995 1098 -161.04999999999995 1101.5 L -162.07512626584705 1102.5251262658471 Q -164.54999999999995 1105 -164.54999999999995 1108.5 L -164.54999999999995 1112" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="0.45" stroke-linecap="round" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M 0 900 L 0 1083 Q 0 1089 -4.242640687119285 1093.2426406871193 L -4.757359312880715 1093.7573593128807 Q -9 1098 -15 1098 L -152.6002525316941 1098 Q -157.54999999999995 1098 -161.04999999999995 1101.5 L -162.07512626584705 1102.5251262658471 Q -164.54999999999995 1105 -164.54999999999995 1108.5 L -164.54999999999995 1112" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="-83.27499999999998" y="1090" class="link-label" text-anchor="middle">conexión bridge esperada</text>
+</g>
+<g class="link-group" data-link-id="link-23" data-link-from="nginx:port-mig-mxfi37ss-19" data-link-to="binding-apache2:port-mig-mxfi37ss-1a">
+  <path class="link" d="M 115 680 L 115 691 Q 115 697 119.24264068711929 701.2426406871193 L 122.56810876809723 704.5681087680972 Q 124 706 126.025 706 L 126.025 706 Q 128.05 706 129.48189123190278 707.4318912319028 L 133.160912703474 711.110912703474 Q 137.05 715 137.05 720.5 L 137.05 726" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-dasharray="5 3" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M 115 680 L 115 691 Q 115 697 119.24264068711929 701.2426406871193 L 122.56810876809723 704.5681087680972 Q 124 706 126.025 706 L 126.025 706 Q 128.05 706 129.48189123190278 707.4318912319028 L 133.160912703474 711.110912703474 Q 137.05 715 137.05 720.5 L 137.05 726" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="126.025" y="698" class="link-label" text-anchor="middle">proxy_pass 127.0.0.1:8082; comunicación configurada</text>
+</g>
+<g class="link-group" data-link-id="link-24" data-link-from="interface-lo:port-mig-mxfi37ss-1b" data-link-to="binding-apache2:port-mig-mxfi37ss-1c">
+  <path class="link" d="M -187.0499999999999 748 C -160.64999999999998 748 -169.44999999999993 758 -143.05 758" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="0.45" stroke-linecap="round" stroke-dasharray="5 3" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M -187.0499999999999 748 C -160.64999999999998 748 -169.44999999999993 758 -143.05 758" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="-165.04999999999995" y="745" class="link-label" text-anchor="middle">publicación configurada sobre loopback</text>
+</g>
+<g class="link-group" data-link-id="link-25" data-link-from="binding-apache2:port-mig-mxfi37ss-1d" data-link-to="container-apache2:port-mig-mxfi37ss-1e">
+  <path class="link" d="M -137.05 790 L -141.05 794 Q -145.05 798 -145.05 803.6568542494924 L -145.05 1059 Q -145.05 1065 -149.2926406871193 1069.2426406871193 L -149.80735931288072 1069.7573593128807 Q -154.05 1074 -160.05 1074 L -177.54999999999995 1074 Q -183.54999999999995 1074 -187.79264068711925 1078.2426406871193 L -188.30735931288066 1078.7573593128807 Q -192.54999999999995 1083 -192.54999999999995 1089 L -192.54999999999995 1098.3431457505076 Q -192.54999999999995 1104 -188.54999999999995 1108 L -184.54999999999995 1112" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="1" stroke-linecap="round" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M -137.05 790 L -141.05 794 Q -145.05 798 -145.05 803.6568542494924 L -145.05 1059 Q -145.05 1065 -149.2926406871193 1069.2426406871193 L -149.80735931288072 1069.7573593128807 Q -154.05 1074 -160.05 1074 L -177.54999999999995 1074 Q -183.54999999999995 1074 -187.79264068711925 1078.2426406871193 L -188.30735931288066 1078.7573593128807 Q -192.54999999999995 1083 -192.54999999999995 1089 L -192.54999999999995 1098.3431457505076 Q -192.54999999999995 1104 -188.54999999999995 1108 L -184.54999999999995 1112" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="-145.05" y="923.5" class="link-label" text-anchor="middle">mapeo de puerto esperado</text>
+</g>
+<g class="link-group" data-link-id="link-26" data-link-from="docker:port-mig-mxfi37ss-1f" data-link-to="container-apache3:port-mig-mxfi37ss-1g">
+  <path class="link" d="M 620.8999999999999 788 L 620.8999999999999 1077 Q 620.8999999999999 1083 616.6573593128805 1087.2426406871193 L 616.1426406871192 1087.7573593128807 Q 611.8999999999999 1092 605.8999999999999 1092 L 169.75 1092 Q 163.75 1092 159.5073593128807 1096.2426406871193 L 158.63908729652601 1097.110912703474 Q 154.75 1101 154.75 1106.5 L 154.75 1112" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-dasharray="5 3" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M 620.8999999999999 788 L 620.8999999999999 1077 Q 620.8999999999999 1083 616.6573593128805 1087.2426406871193 L 616.1426406871192 1087.7573593128807 Q 611.8999999999999 1092 605.8999999999999 1092 L 169.75 1092 Q 163.75 1092 159.5073593128807 1096.2426406871193 L 158.63908729652601 1097.110912703474 Q 154.75 1101 154.75 1106.5 L 154.75 1112" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="387.82499999999993" y="1084" class="link-label" text-anchor="middle">alojamiento en Docker</text>
+</g>
+<g class="link-group" data-link-id="link-27" data-link-from="docker-bridge:port-mig-mxfi37ss-1h" data-link-to="container-apache3:port-mig-mxfi37ss-1i">
+  <path class="link" d="M 20 900 L 20 1077 Q 20 1083 24.242640687119284 1087.2426406871193 L 24.757359312880716 1087.7573593128807 Q 29 1092 35 1092 L 99.75 1092 Q 105.75 1092 109.99264068711929 1096.2426406871193 L 110.86091270347399 1097.110912703474 Q 114.75 1101 114.75 1106.5 L 114.75 1112" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="0.45" stroke-linecap="round" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M 20 900 L 20 1077 Q 20 1083 24.242640687119284 1087.2426406871193 L 24.757359312880716 1087.7573593128807 Q 29 1092 35 1092 L 99.75 1092 Q 105.75 1092 109.99264068711929 1096.2426406871193 L 110.86091270347399 1097.110912703474 Q 114.75 1101 114.75 1106.5 L 114.75 1112" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="20" y="983.5" class="link-label" text-anchor="middle">conexión bridge esperada</text>
+</g>
+<g class="link-group" data-link-id="link-28" data-link-from="nginx:port-mig-mxfi37ss-1j" data-link-to="binding-apache3:port-mig-mxfi37ss-1k">
+  <path class="link" d="M 135 680 L 135 683.5 Q 135 687 137.4748737341529 689.4748737341529 L 138.5 690.5 Q 142 694 146.94974746830584 694 L 178.0499999999999 694 Q 184.0499999999999 694 188.2926406871192 698.2426406871193 L 188.8073593128806 698.7573593128807 Q 193.0499999999999 703 193.0499999999999 709 L 193.0499999999999 726" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-dasharray="5 3" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M 135 680 L 135 683.5 Q 135 687 137.4748737341529 689.4748737341529 L 138.5 690.5 Q 142 694 146.94974746830584 694 L 178.0499999999999 694 Q 184.0499999999999 694 188.2926406871192 698.2426406871193 L 188.8073593128806 698.7573593128807 Q 193.0499999999999 703 193.0499999999999 709 L 193.0499999999999 726" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="163.02499999999995" y="686" class="link-label" text-anchor="middle">proxy_pass 127.0.0.1:8083; comunicación configurada</text>
+</g>
+<g class="link-group" data-link-id="link-29" data-link-from="interface-lo:port-mig-mxfi37ss-1l" data-link-to="binding-apache3:port-mig-mxfi37ss-1m">
+  <path class="link" d="M -187.0499999999999 768 C 37.40999999999997 768 -37.40999999999997 758 187.0499999999999 758" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="0.45" stroke-linecap="round" stroke-dasharray="5 3" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M -187.0499999999999 768 C 37.40999999999997 768 -37.40999999999997 758 187.0499999999999 758" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="0" y="755" class="link-label" text-anchor="middle">publicación configurada sobre loopback</text>
+</g>
+<g class="link-group" data-link-id="link-30" data-link-from="binding-apache3:port-mig-mxfi37ss-1n" data-link-to="container-apache3:port-mig-mxfi37ss-1o">
+  <path class="link" d="M 193.0499999999999 790 L 193.0499999999999 1083 Q 193.0499999999999 1089 188.8073593128806 1093.2426406871193 L 188.2926406871192 1093.7573593128807 Q 184.0499999999999 1098 178.0499999999999 1098 L 146.69974746830584 1098 Q 141.75 1098 138.25 1101.5 L 137.2248737341529 1102.5251262658471 Q 134.75 1105 134.75 1108.5 L 134.75 1112" fill="none" stroke="#64748b" stroke-width="3" stroke-opacity="1" stroke-linecap="round" pointer-events="none"/>
+  <path class="link-hit link-hit-area" d="M 193.0499999999999 790 L 193.0499999999999 1083 Q 193.0499999999999 1089 188.8073593128806 1093.2426406871193 L 188.2926406871192 1093.7573593128807 Q 184.0499999999999 1098 178.0499999999999 1098 L 146.69974746830584 1098 Q 141.75 1098 138.25 1101.5 L 137.2248737341529 1102.5251262658471 Q 134.75 1105 134.75 1108.5 L 134.75 1112" fill="none" stroke="transparent" stroke-width="16" stroke-linecap="round"/>
+  <text x="193.0499999999999" y="931.5" class="link-label" text-anchor="middle">mapeo de puerto esperado</text>
+</g>
+<g class="node" data-id="windows" data-parent="windows-host" filter="url(#node-shadow)">
+  <g class="node-bg"><rect x="-131.5" y="60" width="263" height="60" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/></g>
+  <g class="node-fg"><text x="0" y="85.2" class="node-label" text-anchor="middle">Windows físico</text>
+<text x="0" y="101.2" class="node-label-secondary" text-anchor="middle">sin observación complementaria</text>
+</g>
+</g>
+<g class="node" data-id="virtualbox" data-parent="windows-host" filter="url(#node-shadow)">
+  <g class="node-bg"><rect x="-146.9" y="164" width="293.8" height="60" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/></g>
+  <g class="node-fg"><text x="0" y="189.2" class="node-label" text-anchor="middle">VirtualBox</text>
+<text x="0" y="205.2" class="node-label-secondary" text-anchor="middle">VM no identificada por recolección</text>
+</g>
+</g>
+<g class="node" data-id="ubuntu" data-parent="ubuntu-services" filter="url(#node-shadow)">
+  <g class="node-bg"><rect x="-311.9500000000001" y="618" width="247.60000000000002" height="60" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/></g>
+  <g class="node-fg"><text x="-188.1500000000001" y="643.2" class="node-label" text-anchor="middle">Ubuntu Server</text>
+<text x="-188.1500000000001" y="659.2" class="node-label-secondary" text-anchor="middle">sin recolección automatizada</text>
+</g>
+</g>
+<g class="node" data-id="network-host-only" filter="url(#node-shadow)">
+  <g class="node-bg"><rect x="-173.85000000000002" y="376" width="347.70000000000005" height="60" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/></g>
+  <g class="node-fg"><text x="0" y="401.2" class="node-label" text-anchor="middle">Host-Only</text>
+<text x="0" y="417.2" class="node-label-secondary" text-anchor="middle">configurada: 192.168.56.1 ↔ 192.168.56.10</text>
+</g>
+</g>
+<g class="node" data-id="network-nat" filter="url(#node-shadow)">
+  <g class="node-bg"><rect x="414.40000000000003" y="1100" width="209.10000000000002" height="60" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/></g>
+  <g class="node-fg"><text x="518.95" y="1125.2" class="node-label" text-anchor="middle">NAT de VirtualBox</text>
+<text x="518.95" y="1141.2" class="node-label-secondary" text-anchor="middle">gateway sin observación</text>
+</g>
+</g>
+<g class="node" data-id="interface-enp0s3" data-parent="ubuntu-services" filter="url(#node-shadow)">
+  <g class="node-bg"><rect x="708.6499999999999" y="726" width="239.9" height="64" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/></g>
+  <g class="node-fg"><text x="828.5999999999999" y="745.2" class="node-label" text-anchor="middle">enp0s3</text>
+<text x="828.5999999999999" y="761.2" class="node-label-secondary" text-anchor="middle">direcciones sin observación</text>
+<text x="828.5999999999999" y="777.2" class="node-label-secondary" text-anchor="middle">sin observación</text>
+</g>
+</g>
+<g class="node" data-id="interface-enp0s8" data-parent="ubuntu-services" filter="url(#node-shadow)">
+  <g class="node-bg"><rect x="294.34999999999997" y="616" width="239.9" height="64" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/></g>
+  <g class="node-fg"><text x="414.29999999999995" y="635.2" class="node-label" text-anchor="middle">enp0s8</text>
+<text x="414.29999999999995" y="651.2" class="node-label-secondary" text-anchor="middle">direcciones sin observación</text>
+<text x="414.29999999999995" y="667.2" class="node-label-secondary" text-anchor="middle">sin observación</text>
+</g>
+</g>
+<g class="node" data-id="interface-lo" data-parent="ubuntu-services" filter="url(#node-shadow)">
+  <g class="node-bg"><rect x="-426.9499999999999" y="724" width="239.9" height="68" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/></g>
+  <g class="node-fg"><text x="-306.9999999999999" y="745.2" class="node-label" text-anchor="middle">Loopback de Ubuntu (lo)</text>
+<text x="-306.9999999999999" y="761.2" class="node-label-secondary" text-anchor="middle">direcciones sin observación</text>
+<text x="-306.9999999999999" y="777.2" class="node-label-secondary" text-anchor="middle">sin observación</text>
+</g>
+</g>
+<g class="node" data-id="nginx" data-parent="ubuntu-services" filter="url(#node-shadow)">
+  <g class="node-bg"><rect x="-20.350000000000023" y="616" width="270.70000000000005" height="64" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/></g>
+  <g class="node-fg"><text x="115" y="635.2" class="node-label" text-anchor="middle">Nginx: terminación TLS</text>
+<text x="115" y="651.2" class="node-label-secondary" text-anchor="middle">sin observación</text>
+<text x="115" y="667.2" class="node-label-secondary" text-anchor="middle">configurado: TCP 80 → HTTPS 443</text>
+</g>
+</g>
+<g class="node" data-id="docker" data-parent="ubuntu-services" filter="url(#node-shadow)">
+  <g class="node-bg"><rect x="517.1499999999999" y="728" width="147.5" height="60" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/></g>
+  <g class="node-fg"><text x="590.8999999999999" y="753.2" class="node-label" text-anchor="middle">DOCKER</text>
+<text x="590.8999999999999" y="769.2" class="node-label-secondary" text-anchor="middle">sin observación</text>
+</g>
+</g>
+<g class="node" data-id="ssh" data-parent="ubuntu-services" filter="url(#node-shadow)">
+  <g class="node-bg"><rect x="-534.2500000000001" y="616" width="178.3" height="64" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/></g>
+  <g class="node-fg"><text x="-445.10000000000014" y="635.2" class="node-label" text-anchor="middle">SSH</text>
+<text x="-445.10000000000014" y="651.2" class="node-label-secondary" text-anchor="middle">sin observación</text>
+<text x="-445.10000000000014" y="667.2" class="node-label-secondary" text-anchor="middle">configurado: TCP 22</text>
+</g>
+</g>
+<g class="node" data-id="ufw" data-parent="ubuntu-services" filter="url(#node-shadow)">
+  <g class="node-bg"><rect x="-618.4499999999999" y="728" width="147.5" height="60" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/></g>
+  <g class="node-fg"><text x="-544.6999999999999" y="753.2" class="node-label" text-anchor="middle">UFW</text>
+<text x="-544.6999999999999" y="769.2" class="node-label-secondary" text-anchor="middle">sin observación</text>
+</g>
+</g>
+<g class="node" data-id="docker-bridge" data-parent="ubuntu-services" filter="url(#node-shadow)">
+  <g class="node-bg"><rect x="-139.20000000000002" y="836" width="278.40000000000003" height="64" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/></g>
+  <g class="node-fg"><text x="0" y="855.2" class="node-label" text-anchor="middle">Bridge rcd-http_default</text>
+<text x="0" y="871.2" class="node-label-secondary" text-anchor="middle">interfaz bridge sin observación</text>
+<text x="0" y="887.2" class="node-label-secondary" text-anchor="middle">subred y gateway sin observación</text>
+</g>
+</g>
+<g class="node" data-id="container-apache1" data-parent="docker-services" filter="url(#node-shadow)">
+  <g class="node-bg"><rect x="-591.5" y="1112" width="255.3" height="64" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/></g>
+  <g class="node-fg"><text x="-463.85" y="1131.2" class="node-label" text-anchor="middle">apache1</text>
+<text x="-463.85" y="1147.2" class="node-label-secondary" text-anchor="middle">imagen esperada: httpd:2.4.71</text>
+<text x="-463.85" y="1163.2" class="node-label-secondary" text-anchor="middle">sin observación</text>
+</g>
+</g>
+<g class="node" data-id="binding-apache1" data-parent="ubuntu-services" filter="url(#node-shadow)">
+  <g class="node-bg"><rect x="-948.55" y="726" width="286.1" height="64" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/></g>
+  <g class="node-fg"><text x="-805.5" y="745.2" class="node-label" text-anchor="middle">Publicación apache1</text>
+<text x="-805.5" y="761.2" class="node-label-secondary" text-anchor="middle">esperada: 127.0.0.1:8081 → 80/tcp</text>
+<text x="-805.5" y="777.2" class="node-label-secondary" text-anchor="middle">sin observación de publicación</text>
+</g>
+</g>
+<g class="node" data-id="container-apache2" data-parent="docker-services" filter="url(#node-shadow)">
+  <g class="node-bg"><rect x="-292.19999999999993" y="1112" width="255.3" height="64" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/></g>
+  <g class="node-fg"><text x="-164.54999999999995" y="1131.2" class="node-label" text-anchor="middle">apache2</text>
+<text x="-164.54999999999995" y="1147.2" class="node-label-secondary" text-anchor="middle">imagen esperada: httpd:2.4.71</text>
+<text x="-164.54999999999995" y="1163.2" class="node-label-secondary" text-anchor="middle">sin observación</text>
+</g>
+</g>
+<g class="node" data-id="binding-apache2" data-parent="ubuntu-services" filter="url(#node-shadow)">
+  <g class="node-bg"><rect x="-143.05" y="726" width="286.1" height="64" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/></g>
+  <g class="node-fg"><text x="0" y="745.2" class="node-label" text-anchor="middle">Publicación apache2</text>
+<text x="0" y="761.2" class="node-label-secondary" text-anchor="middle">esperada: 127.0.0.1:8082 → 80/tcp</text>
+<text x="0" y="777.2" class="node-label-secondary" text-anchor="middle">sin observación de publicación</text>
+</g>
+</g>
+<g class="node" data-id="container-apache3" data-parent="docker-services" filter="url(#node-shadow)">
+  <g class="node-bg"><rect x="7.099999999999994" y="1112" width="255.3" height="64" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/></g>
+  <g class="node-fg"><text x="134.75" y="1131.2" class="node-label" text-anchor="middle">apache3</text>
+<text x="134.75" y="1147.2" class="node-label-secondary" text-anchor="middle">imagen esperada: httpd:2.4.71</text>
+<text x="134.75" y="1163.2" class="node-label-secondary" text-anchor="middle">sin observación</text>
+</g>
+</g>
+<g class="node" data-id="binding-apache3" data-parent="ubuntu-services" filter="url(#node-shadow)">
+  <g class="node-bg"><rect x="187.0499999999999" y="726" width="286.1" height="64" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/></g>
+  <g class="node-fg"><text x="330.0999999999999" y="745.2" class="node-label" text-anchor="middle">Publicación apache3</text>
+<text x="330.0999999999999" y="761.2" class="node-label-secondary" text-anchor="middle">esperada: 127.0.0.1:8083 → 80/tcp</text>
+<text x="330.0999999999999" y="777.2" class="node-label-secondary" text-anchor="middle">sin observación de publicación</text>
+</g>
+</g>
+<g class="port" data-port="ubuntu:port-mig-mxfi37ss-a" data-port-device="ubuntu">
+  <rect class="port-hit" x="-82.35000000000008" y="606" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-74.35000000000008" y="614" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="ubuntu:port-mig-mxfi37ss-3" data-port-device="ubuntu">
+  <rect class="port-hit" x="-76.35000000000008" y="646" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-68.35000000000008" y="654" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="ubuntu:port-mig-mxfi37ss-h" data-port-device="ubuntu">
+  <rect class="port-hit" x="-76.35000000000008" y="626" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-68.35000000000008" y="634" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="ubuntu:port-mig-mxfi37ss-1" data-port-device="ubuntu">
+  <rect class="port-hit" x="-170.1500000000001" y="666" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-162.1500000000001" y="674" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="ubuntu:port-mig-mxfi37ss-j" data-port-device="ubuntu">
+  <rect class="port-hit" x="-190.1500000000001" y="666" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-182.1500000000001" y="674" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="interface-enp0s3:port-mig-mxfi37ss-2" data-port-device="interface-enp0s3">
+  <rect class="port-hit" x="702.6499999999999" y="714" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="710.6499999999999" y="722" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="interface-enp0s3:port-mig-mxfi37ss-g" data-port-device="interface-enp0s3">
+  <rect class="port-hit" x="702.6499999999999" y="778" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="710.6499999999999" y="786" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="interface-enp0s8:port-mig-mxfi37ss-e" data-port-device="interface-enp0s8">
+  <rect class="port-hit" x="288.34999999999997" y="604" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="296.34999999999997" y="612" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="interface-enp0s8:port-mig-mxfi37ss-4" data-port-device="interface-enp0s8">
+  <rect class="port-hit" x="282.34999999999997" y="636" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="290.34999999999997" y="644" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="ubuntu:port-mig-mxfi37ss-l" data-port-device="ubuntu">
+  <rect class="port-hit" x="-323.9500000000001" y="636" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-315.9500000000001" y="644" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="ubuntu:port-mig-mxfi37ss-5" data-port-device="ubuntu">
+  <rect class="port-hit" x="-210.1500000000001" y="666" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-202.1500000000001" y="674" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="ubuntu:port-mig-mxfi37ss-n" data-port-device="ubuntu">
+  <rect class="port-hit" x="-230.1500000000001" y="666" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-222.1500000000001" y="674" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="interface-lo:port-mig-mxfi37ss-6" data-port-device="interface-lo">
+  <rect class="port-hit" x="-205.0499999999999" y="712" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-197.0499999999999" y="720" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="interface-lo:port-mig-mxfi37ss-1b" data-port-device="interface-lo">
+  <rect class="port-hit" x="-199.0499999999999" y="736" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-191.0499999999999" y="744" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="interface-lo:port-mig-mxfi37ss-1l" data-port-device="interface-lo">
+  <rect class="port-hit" x="-199.0499999999999" y="756" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-191.0499999999999" y="764" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="windows:port-mig-mxfi37ss-7" data-port-device="windows">
+  <rect class="port-hit" x="-22" y="108" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-14" y="116" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="windows:port-mig-mxfi37ss-b" data-port-device="windows">
+  <rect class="port-hit" x="-2" y="108" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="6" y="116" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="virtualbox:port-mig-mxfi37ss-8" data-port-device="virtualbox">
+  <rect class="port-hit" x="128.9" y="152" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="136.9" y="160" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="virtualbox:port-mig-mxfi37ss-9" data-port-device="virtualbox">
+  <rect class="port-hit" x="-152.9" y="212" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-144.9" y="220" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="network-host-only:port-mig-mxfi37ss-c" data-port-device="network-host-only">
+  <rect class="port-hit" x="155.85000000000002" y="364" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="163.85000000000002" y="372" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="network-host-only:port-mig-mxfi37ss-d" data-port-device="network-host-only">
+  <rect class="port-hit" x="8" y="424" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="16" y="432" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="network-host-only:port-mig-mxfi37ss-p" data-port-device="network-host-only">
+  <rect class="port-hit" x="-12" y="424" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-4" y="432" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="network-nat:port-mig-mxfi37ss-f" data-port-device="network-nat">
+  <rect class="port-hit" x="605.5" y="1088" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="613.5" y="1096" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="nginx:port-mig-mxfi37ss-q" data-port-device="nginx">
+  <rect class="port-hit" x="-26.350000000000023" y="604" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-18.350000000000023" y="612" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="nginx:port-mig-mxfi37ss-i" data-port-device="nginx">
+  <rect class="port-hit" x="-32.35000000000002" y="636" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-24.350000000000023" y="644" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="nginx:port-mig-mxfi37ss-z" data-port-device="nginx">
+  <rect class="port-hit" x="83" y="668" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="91" y="676" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="nginx:port-mig-mxfi37ss-19" data-port-device="nginx">
+  <rect class="port-hit" x="103" y="668" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="111" y="676" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="docker:port-mig-mxfi37ss-k" data-port-device="docker">
+  <rect class="port-hit" x="511.14999999999986" y="716" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="519.1499999999999" y="724" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="docker:port-mig-mxfi37ss-t" data-port-device="docker">
+  <rect class="port-hit" x="588.8999999999999" y="776" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="596.8999999999999" y="784" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="docker:port-mig-mxfi37ss-v" data-port-device="docker">
+  <rect class="port-hit" x="548.8999999999999" y="776" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="556.8999999999999" y="784" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="docker:port-mig-mxfi37ss-15" data-port-device="docker">
+  <rect class="port-hit" x="568.8999999999999" y="776" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="576.8999999999999" y="784" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="docker:port-mig-mxfi37ss-1f" data-port-device="docker">
+  <rect class="port-hit" x="608.8999999999999" y="776" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="616.8999999999999" y="784" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="ssh:port-mig-mxfi37ss-s" data-port-device="ssh">
+  <rect class="port-hit" x="-373.95000000000016" y="604" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-365.95000000000016" y="612" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="ssh:port-mig-mxfi37ss-m" data-port-device="ssh">
+  <rect class="port-hit" x="-367.95000000000016" y="636" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-359.95000000000016" y="644" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="ufw:port-mig-mxfi37ss-o" data-port-device="ufw">
+  <rect class="port-hit" x="-488.94999999999993" y="716" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-480.94999999999993" y="724" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="network-host-only:port-mig-mxfi37ss-r" data-port-device="network-host-only">
+  <rect class="port-hit" x="-32" y="424" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-24" y="432" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="docker-bridge:port-mig-mxfi37ss-u" data-port-device="docker-bridge">
+  <rect class="port-hit" x="121.20000000000002" y="824" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="129.20000000000002" y="832" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="docker-bridge:port-mig-mxfi37ss-1h" data-port-device="docker-bridge">
+  <rect class="port-hit" x="8" y="888" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="16" y="896" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="container-apache1:port-mig-mxfi37ss-w" data-port-device="container-apache1">
+  <rect class="port-hit" x="-455.85" y="1100" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-447.85" y="1108" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="container-apache1:port-mig-mxfi37ss-y" data-port-device="container-apache1">
+  <rect class="port-hit" x="-475.85" y="1100" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-467.85" y="1108" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="docker-bridge:port-mig-mxfi37ss-x" data-port-device="docker-bridge">
+  <rect class="port-hit" x="-32" y="888" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-24" y="896" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="docker-bridge:port-mig-mxfi37ss-17" data-port-device="docker-bridge">
+  <rect class="port-hit" x="-12" y="888" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-4" y="896" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="binding-apache1:port-mig-mxfi37ss-10" data-port-device="binding-apache1">
+  <rect class="port-hit" x="-680.45" y="714" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-672.45" y="722" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="binding-apache1:port-mig-mxfi37ss-12" data-port-device="binding-apache1">
+  <rect class="port-hit" x="-674.45" y="746" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-666.45" y="754" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="binding-apache1:port-mig-mxfi37ss-13" data-port-device="binding-apache1">
+  <rect class="port-hit" x="-680.45" y="778" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-672.45" y="786" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="interface-lo:port-mig-mxfi37ss-11" data-port-device="interface-lo">
+  <rect class="port-hit" x="-438.9499999999999" y="746" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-430.9499999999999" y="754" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="container-apache1:port-mig-mxfi37ss-14" data-port-device="container-apache1">
+  <rect class="port-hit" x="-495.85" y="1100" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-487.85" y="1108" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="container-apache2:port-mig-mxfi37ss-16" data-port-device="container-apache2">
+  <rect class="port-hit" x="-156.54999999999995" y="1100" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-148.54999999999995" y="1108" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="container-apache2:port-mig-mxfi37ss-1e" data-port-device="container-apache2">
+  <rect class="port-hit" x="-196.54999999999995" y="1100" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-188.54999999999995" y="1108" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="container-apache2:port-mig-mxfi37ss-18" data-port-device="container-apache2">
+  <rect class="port-hit" x="-176.54999999999995" y="1100" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-168.54999999999995" y="1108" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="binding-apache2:port-mig-mxfi37ss-1a" data-port-device="binding-apache2">
+  <rect class="port-hit" x="125.05000000000001" y="714" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="133.05" y="722" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="binding-apache2:port-mig-mxfi37ss-1c" data-port-device="binding-apache2">
+  <rect class="port-hit" x="-155.05" y="746" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-147.05" y="754" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="binding-apache2:port-mig-mxfi37ss-1d" data-port-device="binding-apache2">
+  <rect class="port-hit" x="-149.05" y="778" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="-141.05" y="786" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="container-apache3:port-mig-mxfi37ss-1g" data-port-device="container-apache3">
+  <rect class="port-hit" x="142.75" y="1100" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="150.75" y="1108" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="container-apache3:port-mig-mxfi37ss-1o" data-port-device="container-apache3">
+  <rect class="port-hit" x="122.75" y="1100" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="130.75" y="1108" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="container-apache3:port-mig-mxfi37ss-1i" data-port-device="container-apache3">
+  <rect class="port-hit" x="102.75" y="1100" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="110.75" y="1108" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="nginx:port-mig-mxfi37ss-1j" data-port-device="nginx">
+  <rect class="port-hit" x="123" y="668" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="131" y="676" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="binding-apache3:port-mig-mxfi37ss-1k" data-port-device="binding-apache3">
+  <rect class="port-hit" x="181.0499999999999" y="714" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="189.0499999999999" y="722" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="binding-apache3:port-mig-mxfi37ss-1m" data-port-device="binding-apache3">
+  <rect class="port-hit" x="175.0499999999999" y="746" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="183.0499999999999" y="754" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+<g class="port" data-port="binding-apache3:port-mig-mxfi37ss-1n" data-port-device="binding-apache3">
+  <rect class="port-hit" x="181.0499999999999" y="778" width="24" height="24" fill="transparent"/>
+  <rect class="port-box" x="189.0499999999999" y="786" width="8" height="8" fill="#334155" stroke="#0f172a" stroke-width="1" rx="2" pointer-events="none"/>
+</g>
+</svg>
