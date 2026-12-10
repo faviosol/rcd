@@ -42,11 +42,13 @@ Shumoku CLI 0.2.28 se conserva como antecedente experimental y visualizador comp
 |---|---|
 | Diagramas requeridos | Disponibles en `docs/topologia.png` y `docs/arquitectura.png`, con SVG y HTML complementarios. |
 | Configuraciones, procedimientos y evidencias | Disponibles en los índices anteriores; la [matriz de trazabilidad](docs/trazabilidad-etapa-3.md) y el [informe de etapa 4](docs/trafico-incidentes.md) distinguen resultados, fuentes y límites. |
-| Informe académico final en PDF | **Pendiente:** no hay un PDF de entrega incorporado. Las guías técnicas externas citadas no sustituyen el informe final. |
-| Enlace del video | **Pendiente:** no hay una URL del video de entrega documentada. Debe añadirse el enlace real y comprobarse su acceso. |
+| Informe académico final en PDF | Disponible en [docs/informe.pdf](docs/informe.pdf). |
+| Enlace del video | Video de exposición terminado, según el responsable, disponible en la [carpeta de Google Drive de la entrega](https://drive.google.com/drive/folders/1l1iHG77ggj5geETHgS91Pkrz-VfnjnWZ?usp=drive_link). Los permisos de acceso no se han verificado. |
 | Pruebas mediante ping, Nmap y traceroute | La matriz respalda ping y Nmap. La [evidencia 62](evidencias/topologia/62-tracert-windows-ubuntu.png) complementa el criterio con `tracert -d 192.168.56.10` desde Windows: traza completa, un salto y tres mediciones de 2, 2 y 1 ms. La captura no aporta fecha/hora; no prueba HTTP/HTTPS ni otras rutas. |
 | Rúbrica y sustentación | La matriz recoge los criterios y pesos informados por el responsable; no está adjunta la rúbrica académica original. No se acredita una calificación ni la sustentación individual de 5–10 minutos mediante los archivos. |
-| Publicación final | Preparación local en `docs/entrega-final`, con destino previsto `main`; el commit y la publicación del PR quedan sujetos a aprobación. |
+| Publicación final | La entrega técnica está registrada en el commit `e0684c8` de `docs/entrega-final`. El cierre documental del README y el PDF está pendiente del siguiente commit; la publicación e integración en `main` siguen pendientes de autorización. |
+
+Los scripts operativos se encuentran en [`configuracion/servidor/scripts/`](configuracion/servidor/scripts/), con instrucciones en la [guía del servidor](configuracion/servidor/README.md#interfaces-de-los-scripts). El directorio superior `scripts/` permanece reservado y contiene únicamente `.gitkeep`.
 
 ## Organización de evidencias
 
