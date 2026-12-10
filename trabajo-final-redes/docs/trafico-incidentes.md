@@ -68,7 +68,7 @@ Ejemplos de comandos **ejecutados localmente para esta revisión documental**, d
 & 'C:/Program Files/Wireshark/tshark.exe' -n -r trabajo-final-redes/evidencias/wireshark/40-trafico-http.pcapng -q -z follow,tcp,ascii,0
 ```
 
-`-n` evita resolución de nombres, `-r` lee el archivo y `-t ud` muestra fecha/hora UTC. El seguimiento TCP ASCII permite comprobar la solicitud y respuesta HTTP. Los hashes acreditan conservación desde esta revisión, no autenticidad o cadena de custodia previa. El [PCAPNG inicial](../evidencias/wireshark/http-inicial.pcapng) permanece intacto y separado de esta ejecución.
+`-n` evita resolución de nombres, `-r` lee el archivo y `-t ud` muestra fecha/hora UTC. El seguimiento TCP ASCII permite comprobar la solicitud y respuesta HTTP. Los hashes acreditan conservación desde esta revisión, no autenticidad o cadena de custodia previa. La auditoría inicial está separada de esta ejecución: [wirercd.pcapng](../evidencias/wireshark/wirercd.pcapng) conserva los paquetes y [http-inicial-flujo.txt](../evidencias/wireshark/http-inicial-flujo.txt) conserva, sin cambios de contenido, la exportación textual antes denominada `http-inicial.pcapng`. Su [procedencia y SHA-256](../evidencias/wireshark/README.md#auditoría-inicial-captura-y-flujo-textual) explican la diferencia de formatos.
 
 ## 3. Registros y correlación
 
@@ -108,16 +108,16 @@ sudo ss -ltnp
 
 `uptime` y `top` describen actividad y carga en un momento; `free` muestra RAM/swap; `df` muestra ocupación de sistemas de archivos; `docker stats --no-stream` toma una muestra de contenedores y `ss -ltnp` identifica sockets TCP en escucha y sus procesos.
 
-| Métrica | Resultado informado | Respaldo visual |
+| Métrica | Muestra informada por el responsable | Muestra documentada en las capturas |
 |---|---|---|
-| RAM | 2.6 GiB totales, 485 MiB utilizados, 2.1 GiB disponibles | [47](../evidencias/logs/47-monitoreo-cpu-memoria-almacenamiento.png) muestra 2.6 Gi, **484 Mi utilizados** y 2.1 Gi disponibles. |
+| RAM | Otra toma: 2.6 GiB totales, 485 MiB utilizados, 2.1 GiB disponibles | [47](../evidencias/logs/47-monitoreo-cpu-memoria-almacenamiento.png), con top a las 22:12:50: 2.6 Gi, **484 Mi utilizados** y 2.1 Gi disponibles. |
 | Swap utilizada | 0 bytes | 47 muestra 0 B. |
 | Raíz | 30G totales, 6.6G utilizados, 22G disponibles, 24 % | Coincide con 47. |
-| CPU inactiva | 91.7 % | 47 muestra **96.2 % inactiva**, en una muestra distinta o no conciliada. |
+| CPU inactiva | Otra toma: 91.7 % | 47 muestra **96.2 % inactiva**. |
 | Apache 1 / 2 / 3 | 6.621 / 13.59 / 6.344 MiB | Coincide con [48](../evidencias/logs/48-monitoreo-recursos-contenedores.png). |
 | Puertos | Nginx 80/443, SSH 22, Docker 8081–8083 en loopback | Visible en [49](../evidencias/logs/49-monitoreo-puertos-escucha.png). |
 
-**Discrepancia pendiente:** 47 contiene `free -h; df -h /; top -b -n 1 | head -n 8`, no la variante con 17 líneas ni una ejecución independiente de `uptime`. El tiempo activo sí aparece en la salida de top. Los 485 MiB y 91.7 % quedan como valores informados, sin captura coincidente identificada; no se atribuyen a 47.
+**Tomas en momentos distintos:** según la aclaración del responsable, los 485 MiB y 91.7 % corresponden a otra medición, cuya hora y captura no se identificaron. Se conservan como informados, sin atribuirlos a 47 ni presentarlos como valores simultáneos o promedios. La captura 47 contiene `free -h; df -h /; top -b -n 1 | head -n 8`, no la variante informada con 17 líneas ni una ejecución independiente de `uptime`; el tiempo activo sí aparece en top. Las evidencias originales permanecen intactas.
 
 Son mediciones puntuales en condiciones normales. No constituyen pruebas de capacidad máxima, estrés, latencia, caudal ni rendimiento bajo carga.
 
@@ -222,7 +222,7 @@ Se conservaron los nombres originales; solo se reubicaron 16 PNG. No se crearon 
 |---|---|---|
 | Tráfico HTTP/HTTPS y TLS interno | 40, 41, 42, 43.1, 43.2 y PCAPNG 40/41 | [wireshark](../evidencias/wireshark/README.md): 5 PNG y 2 PCAPNG; análisis visual y disección local. |
 | Registros y correlación | 44–46 | [logs](../evidencias/logs/README.md): Nginx, Apache y SSH; separación del error histórico. |
-| Monitoreo | 47–49 | logs: recursos y puertos; discrepancia puntual en 47 explícita. |
+| Monitoreo | 47–49 | logs: recursos y puertos; muestra visible en 47 separada de otra toma informada. |
 | Incidente de backend y recuperación | 50–52 | logs: 502, diagnóstico y recuperación del mismo contenedor; 52 incluye HTTP 200 Windows. |
 | Incidente de proxy y recuperación | 53–54 | logs: rechazo de conexión y recuperación. |
 | Incidente UFW y recuperación | 55–57 | logs: timeout, registro explícito y restauración de reglas. |
@@ -231,12 +231,12 @@ Se conservaron los nombres originales; solo se reubicaron 16 PNG. No se crearon 
 
 ## 8. Limitaciones, riesgos y comprobaciones documentales
 
-- La captura 47 no respalda los valores informados de 485 MiB y 91.7 %, ni muestra todos los comandos de monitoreo indicados. Queda pendiente una evidencia coincidente o aclaración del responsable; no impide documentar los valores visibles.
+- Las muestras de monitoreo se tomaron en momentos distintos según el responsable. La captura 47 respalda 484 MiB y 96.2 % de CPU inactiva; los 485 MiB y 91.7 % de otra toma no tienen hora o captura identificada y permanecen como informados. La imagen tampoco muestra todos los comandos indicados.
 - No hay captura independiente del 200 inicial de Apache 2, del `--dry-run` de UFW ni de la eliminación de la primera regla. Se mantienen como informados. La recuperación de Apache 2 y la eliminación final de la regla con registro sí son visibles.
 - No hay failover automático ni redundancia del proxy. El tramo HTTP interno es legible; la publicación en loopback limita su exposición externa, sin sustituir controles de seguridad del host.
 - Las pruebas son de laboratorio, puntuales y controladas. No acreditan capacidad bajo carga, SLA, recuperación automática, sincronización de relojes ni protección frente a todos los fallos posibles.
 - Las capturas muestran usuarios locales, direcciones privadas, metadatos de interfaces, certificado público y una huella pública SSH. No se observaron contraseñas, claves privadas ni tokens en su revisión visual; no se transcriben identificadores innecesarios. La lectura completa de los PCAPNG solo identificó el tráfico descrito y ARP; no se incorporaron secretos de descifrado.
 
-Controles de esta entrega: lectura visual de los 21 PNG, disección completa de ambos PCAPNG, cotejo SHA-256 antes/después de reubicar, revisión de enlaces relativos y fragmentos, búsqueda de patrones de secretos en los documentos nuevos y comparación de alcance con `git status`/`git diff`. No se alteraron scripts de verificación o despliegue, configuraciones del servidor, pfSense ni evidencias históricas. La revisión documental no vuelve a validar remotamente el servicio.
+Controles de la preparación documental original de etapa 4: lectura visual de los 21 PNG, disección completa de ambos PCAPNG, cotejo SHA-256 antes/después de reubicar, revisión de enlaces relativos y fragmentos, búsqueda de patrones de secretos en los documentos nuevos y comparación de alcance con `git status`/`git diff`. No se alteraron scripts de verificación o despliegue, configuraciones del servidor, pfSense ni evidencias históricas. La revisión documental no vuelve a validar remotamente el servicio.
 
-Resultado: 101 enlaces relativos de la documentación de entrega válidos, incluidos sus fragmentos; los 23 archivos de evidencia nueva conservan sus hashes y todas las imágenes y PCAPNG históricos seguidos permanecen intactos. Solo se modificaron dos archivos previamente seguidos, ambos índices HTTP. `git diff --check` no reportó problemas. La búsqueda de patrones de claves privadas y tokens no encontró coincidencias; ambos PCAPNG tienen estructura de bloques válida, sin paquetes truncados o malformados detectados por tshark, y carecen de bloques de secretos de descifrado. Estos controles no equivalen a una auditoría exhaustiva de información sensible.
+Resultado de esa preparación: 101 enlaces relativos válidos, incluidos sus fragmentos; los 23 archivos de evidencia nueva conservaron sus hashes y todas las imágenes y PCAPNG históricos seguidos permanecieron intactos. Entonces solo se modificaron dos archivos previamente seguidos, ambos índices HTTP. `git diff --check` no reportó problemas. La búsqueda de patrones de claves privadas y tokens no encontró coincidencias; ambos PCAPNG tuvieron estructura de bloques válida, sin paquetes truncados o malformados detectados por tshark, y carecieron de bloques de secretos de descifrado. Estos controles no equivalen a una auditoría exhaustiva de información sensible. La corrección de cierre del nombre de la exportación inicial y la incorporación posterior de su captura de paquetes se documentan en el [índice de tráfico](../evidencias/wireshark/README.md#auditoría-inicial-captura-y-flujo-textual).

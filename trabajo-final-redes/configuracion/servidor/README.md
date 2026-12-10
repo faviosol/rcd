@@ -39,7 +39,11 @@ Desde `~/rcd-http/servidor` en Ubuntu, consultar primero `bash scripts/instalar-
 | `desplegar.sh` | `sudo bash scripts/desplegar.sh --aplicar --ca /home/favio/rcd-ca/ca.crt` | Despliegue web con TLS preexistente e imagen Docker ya disponible. |
 | `verificar.sh` | `sudo bash scripts/verificar.sh --ca /home/favio/rcd-ca/ca.crt` | Pruebas locales con CA pública, sin `-k`; no reinicia ni altera UFW. |
 
-Instalador/desplegador sin argumentos muestran uso y no aplican cambios. Para reemplazar configuración o contenido activo diferente, desplegar exige además `--reemplazar-sitio`; revisar el diff y autorizarlo. No permite modificar sitios ajenos.
+Instalador/desplegador sin argumentos muestran uso y no aplican cambios. Para reemplazar los archivos RCD de configuración o contenido activo diferente, desplegar exige además `--reemplazar-sitio`; revisar el diff y autorizarlo.
+
+**Limitación del sitio `default`:** el desplegador admite el enlace convencional `/etc/nginx/sites-enabled/default` hacia `/etc/nginx/sites-available/default` y lo desactiva durante el despliegue. No comprueba si ese archivo fue personalizado para otro servicio ni exige `--reemplazar-sitio` para desactivar el enlace. Respalda el enlace, pero eso no evita la interrupción. Por tanto, no garantiza preservar un servicio ajeno alojado como `default`; revisar manualmente ese sitio antes de considerar su uso. Los scripts y configuraciones no se modifican en esta corrección documental.
+
+**Validación incompleta:** la instalación manual y las salidas de requisitos/verificador no prueban un despliegue automatizado completo. `instalar-dependencias.sh` y `desplegar.sh` siguen sin validación funcional en Ubuntu; las comprobaciones de sintaxis tampoco la sustituyen. No se declara el proceso automatizado como probado de extremo a extremo.
 
 ## Comprobaciones locales desde Windows
 
@@ -80,7 +84,7 @@ sudo bash scripts/verificar.sh --ca /home/favio/rcd-ca/ca.crt
 
 Apache nativo debe estar detenido y los puertos no deben pertenecer a servicios ajenos. `inactive` con estado no cero de systemctl es esperado en ese caso. No se detienen servicios ajenos automáticamente. Para un reemplazo autorizado de un sitio/contenido diferente, añadir `--reemplazar-sitio` al despliegue.
 
-El despliegue valida Nginx candidato aisladamente y Apache antes de recrear. No descarga imágenes: exige la fijada ya presente. Rechaza sitios ajenos y diferencias no autorizadas; conserva respaldos selectivos públicos protegidos e informa su ubicación. No respalda indiscriminadamente `/etc/nginx`, que podría contener claves. Valida Nginx instalado antes de recargar; no hay reversión automática ni una transacción entre Docker, archivos y Nginx.
+El despliegue valida Nginx candidato aisladamente y Apache antes de recrear. No descarga imágenes: exige la fijada ya presente. Rechaza entradas de sitios distintos de los nombres admitidos y diferencias no autorizadas en archivos RCD; el contenido del sitio `default` queda fuera de esa protección, según la limitación descrita arriba. Conserva respaldos selectivos públicos protegidos e informa su ubicación. No respalda indiscriminadamente `/etc/nginx`, que podría contener claves. Valida Nginx instalado antes de recargar; no hay reversión automática ni una transacción entre Docker, archivos y Nginx.
 
 ## Verificación y recuperación
 

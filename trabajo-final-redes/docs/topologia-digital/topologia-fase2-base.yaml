@@ -1,0 +1,141 @@
+name: Proyecto Final RCD - Topologia digital base
+description: >
+  Modelo base de la infraestructura del proyecto de Redes y Comunicación de Datos.
+  Incluye cliente Windows, servidor Ubuntu, Nginx reverse proxy y tres backends Apache
+  en contenedores Docker con publicación solo en loopback.
+
+groups:
+  - id: clientes
+    label: Cliente
+  - id: laboratorio
+    label: Laboratorio RCD
+    groups:
+      - id: ubuntu_vm
+        label: Ubuntu HTTP Server
+      - id: docker_backends
+        label: Contenedores Docker
+
+segments:
+  - id: host_only
+    label: Red Host-Only
+    prefix: 192.168.56.0/24
+    addresses:
+      windows_client: 192.168.56.1
+      ubuntu_host: 192.168.56.10
+
+  - id: nat_wan
+    label: Red NAT
+    prefix: 10.0.2.0/24
+    addresses:
+      ubuntu_host: 10.0.2.15
+
+  - id: loopback_backend
+    label: Backends en loopback
+    prefix: 127.0.0.0/8
+
+nodes:
+  - id: windows_client
+    label: Windows 10 Pro
+    type: server
+    software: Cliente de pruebas
+    description: >
+      Cliente desde el que se ejecutan curl, SSH, Nmap y comprobaciones HTTPS
+      hacia el servidor del laboratorio.
+    group: clientes
+
+  - id: ubuntu_host
+    label: Ubuntu HTTP Server
+    type: server
+    software: Ubuntu Server 26.04.1 LTS
+    address: 192.168.56.10
+    description: >
+      Servidor principal. Mantiene Nginx, Docker, SSH y UFW.
+      Tiene interfaz NAT en enp0s3 y red Host-Only en enp0s8.
+    group: ubuntu_vm
+
+  - id: nginx_rp
+    label: Nginx Reverse Proxy
+    type: server
+    software: nginx 1.28.3
+    host: ubuntu_host
+    description: >
+      Escucha en puertos 80 y 443, redirige HTTP hacia HTTPS y publica
+      /apache1, /apache2 y /apache3.
+    group: ubuntu_vm
+
+  - id: apache1
+    label: Apache 1
+    type: server
+    software: Apache httpd 2.4.71
+    host: ubuntu_host
+    description: >
+      Backend Docker. Publicado solo en 127.0.0.1:8081 y protegido
+      mediante reverse proxy.
+    group: docker_backends
+
+  - id: apache2
+    label: Apache 2
+    type: server
+    software: Apache httpd 2.4.71
+    host: ubuntu_host
+    description: >
+      Backend Docker. Publicado solo en 127.0.0.1:8082 y protegido
+      mediante reverse proxy.
+    group: docker_backends
+
+  - id: apache3
+    label: Apache 3
+    type: server
+    software: Apache httpd 2.4.71
+    host: ubuntu_host
+    description: >
+      Backend Docker. Publicado solo en 127.0.0.1:8083 y protegido
+      mediante reverse proxy.
+    group: docker_backends
+
+links:
+  - endpoints:
+      - node: windows_client
+      - segment: host_only
+    description: Cliente conectado a la red Host-Only.
+
+  - endpoints:
+      - node: ubuntu_host
+      - segment: host_only
+    description: Servidor accesible en 192.168.56.10/24.
+
+  - endpoints:
+      - node: ubuntu_host
+      - segment: nat_wan
+    description: Salida NAT para actualizaciones y conectividad auxiliar.
+
+  - endpoints:
+      - node: windows_client
+      - node: ubuntu_host
+    description: Administración SSH desde 192.168.56.1 hacia el puerto 22.
+
+  - endpoints:
+      - node: windows_client
+      - node: nginx_rp
+    description: Acceso HTTP 80 y HTTPS 443 desde el cliente Windows.
+
+  - endpoints:
+      - node: nginx_rp
+      - node: apache1
+    virtual: true
+    segments: [loopback_backend]
+    description: proxy_pass http://127.0.0.1:8081/
+
+  - endpoints:
+      - node: nginx_rp
+      - node: apache2
+    virtual: true
+    segments: [loopback_backend]
+    description: proxy_pass http://127.0.0.1:8082/
+
+  - endpoints:
+      - node: nginx_rp
+      - node: apache3
+    virtual: true
+    segments: [loopback_backend]
+    description: proxy_pass http://127.0.0.1:8083/

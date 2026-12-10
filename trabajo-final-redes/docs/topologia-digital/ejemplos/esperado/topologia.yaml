@@ -1,0 +1,439 @@
+version: "2.0.0"
+name: "RCD | nivel 2 | SIN RECOLECCIÓN"
+description: "Descubrimiento y topología; sin sincronización operativa ni experimentación predictiva. Las comunicaciones configuradas no son pruebas de conectividad."
+settings:
+  direction: "LR"
+subgraphs:
+  -
+    id: "windows-host"
+    label: "Anfitrión físico Windows"
+  -
+    id: "ubuntu-services"
+    label: "VM Ubuntu Server"
+  -
+    id: "docker-services"
+    label: "Contenedores del proyecto RCD"
+    parent: "ubuntu-services"
+nodes:
+  -
+    id: "windows"
+    label:
+      - "Windows físico"
+      - "sin observación complementaria"
+    shape: "rounded"
+    parent: "windows-host"
+    metadata:
+      kind: "host"
+  -
+    id: "virtualbox"
+    label:
+      - "VirtualBox"
+      - "VM no identificada por recolección"
+    shape: "rounded"
+    parent: "windows-host"
+    metadata:
+      kind: "hypervisor"
+  -
+    id: "ubuntu"
+    label:
+      - "Ubuntu Server"
+      - "sin recolección automatizada"
+    shape: "rounded"
+    parent: "ubuntu-services"
+    metadata:
+      kind: "vm"
+  -
+    id: "network-host-only"
+    label:
+      - "Host-Only"
+      - "configurada: 192.168.56.1 ↔ 192.168.56.10"
+    shape: "rounded"
+    metadata:
+      kind: "network"
+  -
+    id: "network-nat"
+    label:
+      - "NAT de VirtualBox"
+      - "gateway sin observación"
+    shape: "rounded"
+    metadata:
+      kind: "network"
+  -
+    id: "interface-enp0s3"
+    label:
+      - "enp0s3"
+      - "direcciones sin observación"
+      - "sin observación"
+    shape: "rounded"
+    parent: "ubuntu-services"
+    metadata:
+      kind: "interface"
+  -
+    id: "interface-enp0s8"
+    label:
+      - "enp0s8"
+      - "direcciones sin observación"
+      - "sin observación"
+    shape: "rounded"
+    parent: "ubuntu-services"
+    metadata:
+      kind: "interface"
+  -
+    id: "interface-lo"
+    label:
+      - "Loopback de Ubuntu (lo)"
+      - "direcciones sin observación"
+      - "sin observación"
+    shape: "rounded"
+    parent: "ubuntu-services"
+    metadata:
+      kind: "interface"
+  -
+    id: "nginx"
+    label:
+      - "Nginx: terminación TLS"
+      - "sin observación"
+      - "configurado: TCP 80 → HTTPS 443"
+    shape: "rounded"
+    parent: "ubuntu-services"
+    metadata:
+      kind: "service"
+  -
+    id: "docker"
+    label:
+      - "DOCKER"
+      - "sin observación"
+    shape: "rounded"
+    parent: "ubuntu-services"
+    metadata:
+      kind: "service"
+  -
+    id: "ssh"
+    label:
+      - "SSH"
+      - "sin observación"
+      - "configurado: TCP 22"
+    shape: "rounded"
+    parent: "ubuntu-services"
+    metadata:
+      kind: "service"
+  -
+    id: "ufw"
+    label:
+      - "UFW"
+      - "sin observación"
+    shape: "rounded"
+    parent: "ubuntu-services"
+    metadata:
+      kind: "service"
+  -
+    id: "docker-bridge"
+    label:
+      - "Bridge rcd-http_default"
+      - "interfaz bridge sin observación"
+      - "subred y gateway sin observación"
+    shape: "rounded"
+    parent: "ubuntu-services"
+    metadata:
+      kind: "network"
+  -
+    id: "container-apache1"
+    label:
+      - "apache1"
+      - "imagen esperada: httpd:2.4.71"
+      - "sin observación"
+    shape: "rounded"
+    parent: "docker-services"
+    metadata:
+      kind: "container"
+  -
+    id: "binding-apache1"
+    label:
+      - "Publicación apache1"
+      - "esperada: 127.0.0.1:8081 → 80/tcp"
+      - "sin observación de publicación"
+    shape: "rounded"
+    parent: "ubuntu-services"
+    metadata:
+      kind: "port-binding"
+  -
+    id: "container-apache2"
+    label:
+      - "apache2"
+      - "imagen esperada: httpd:2.4.71"
+      - "sin observación"
+    shape: "rounded"
+    parent: "docker-services"
+    metadata:
+      kind: "container"
+  -
+    id: "binding-apache2"
+    label:
+      - "Publicación apache2"
+      - "esperada: 127.0.0.1:8082 → 80/tcp"
+      - "sin observación de publicación"
+    shape: "rounded"
+    parent: "ubuntu-services"
+    metadata:
+      kind: "port-binding"
+  -
+    id: "container-apache3"
+    label:
+      - "apache3"
+      - "imagen esperada: httpd:2.4.71"
+      - "sin observación"
+    shape: "rounded"
+    parent: "docker-services"
+    metadata:
+      kind: "container"
+  -
+    id: "binding-apache3"
+    label:
+      - "Publicación apache3"
+      - "esperada: 127.0.0.1:8083 → 80/tcp"
+      - "sin observación de publicación"
+    shape: "rounded"
+    parent: "ubuntu-services"
+    metadata:
+      kind: "port-binding"
+links:
+  -
+    id: "link-1"
+    from:
+      node: "ubuntu"
+    to:
+      node: "interface-enp0s3"
+    label: "interfaz de Ubuntu"
+    type: "dashed"
+  -
+    id: "link-2"
+    from:
+      node: "ubuntu"
+    to:
+      node: "interface-enp0s8"
+    label: "interfaz de Ubuntu"
+    type: "dashed"
+  -
+    id: "link-3"
+    from:
+      node: "ubuntu"
+    to:
+      node: "interface-lo"
+    label: "interfaz de Ubuntu"
+    type: "dashed"
+  -
+    id: "link-4"
+    from:
+      node: "windows"
+    to:
+      node: "virtualbox"
+    label: "alojamiento configurado"
+    type: "dashed"
+  -
+    id: "link-5"
+    from:
+      node: "virtualbox"
+    to:
+      node: "ubuntu"
+    label: "alojamiento configurado; VBox sin verificar"
+    type: "dashed"
+  -
+    id: "link-6"
+    from:
+      node: "windows"
+    to:
+      node: "network-host-only"
+    label: "adaptador Host-Only esperado"
+    type: "solid"
+  -
+    id: "link-7"
+    from:
+      node: "network-host-only"
+    to:
+      node: "interface-enp0s8"
+    label: "red de laboratorio configurada"
+    type: "solid"
+  -
+    id: "link-8"
+    from:
+      node: "network-nat"
+    to:
+      node: "interface-enp0s3"
+    label: "interfaz NAT esperada"
+    type: "solid"
+  -
+    id: "link-9"
+    from:
+      node: "ubuntu"
+    to:
+      node: "nginx"
+    label: "alojamiento de servicio nativo"
+    type: "dashed"
+  -
+    id: "link-10"
+    from:
+      node: "ubuntu"
+    to:
+      node: "docker"
+    label: "alojamiento de servicio nativo"
+    type: "dashed"
+  -
+    id: "link-11"
+    from:
+      node: "ubuntu"
+    to:
+      node: "ssh"
+    label: "alojamiento de servicio nativo"
+    type: "dashed"
+  -
+    id: "link-12"
+    from:
+      node: "ubuntu"
+    to:
+      node: "ufw"
+    label: "alojamiento de servicio nativo"
+    type: "dashed"
+  -
+    id: "link-13"
+    from:
+      node: "network-host-only"
+    to:
+      node: "nginx"
+    label: "comunicación configurada HTTP/HTTPS; no sondeo"
+    type: "solid"
+  -
+    id: "link-14"
+    from:
+      node: "network-host-only"
+    to:
+      node: "ssh"
+    label: "administración SSH configurada; no sondeo"
+    type: "solid"
+  -
+    id: "link-15"
+    from:
+      node: "docker"
+    to:
+      node: "docker-bridge"
+    label: "red bridge administrada"
+    type: "dashed"
+  -
+    id: "link-16"
+    from:
+      node: "docker"
+    to:
+      node: "container-apache1"
+    label: "alojamiento en Docker"
+    type: "dashed"
+  -
+    id: "link-17"
+    from:
+      node: "docker-bridge"
+    to:
+      node: "container-apache1"
+    label: "conexión bridge esperada"
+    type: "solid"
+  -
+    id: "link-18"
+    from:
+      node: "nginx"
+    to:
+      node: "binding-apache1"
+    label: "proxy_pass 127.0.0.1:8081; comunicación configurada"
+    type: "dashed"
+  -
+    id: "link-19"
+    from:
+      node: "interface-lo"
+    to:
+      node: "binding-apache1"
+    label: "publicación configurada sobre loopback"
+    type: "dashed"
+  -
+    id: "link-20"
+    from:
+      node: "binding-apache1"
+    to:
+      node: "container-apache1"
+    label: "mapeo de puerto esperado"
+    type: "solid"
+  -
+    id: "link-21"
+    from:
+      node: "docker"
+    to:
+      node: "container-apache2"
+    label: "alojamiento en Docker"
+    type: "dashed"
+  -
+    id: "link-22"
+    from:
+      node: "docker-bridge"
+    to:
+      node: "container-apache2"
+    label: "conexión bridge esperada"
+    type: "solid"
+  -
+    id: "link-23"
+    from:
+      node: "nginx"
+    to:
+      node: "binding-apache2"
+    label: "proxy_pass 127.0.0.1:8082; comunicación configurada"
+    type: "dashed"
+  -
+    id: "link-24"
+    from:
+      node: "interface-lo"
+    to:
+      node: "binding-apache2"
+    label: "publicación configurada sobre loopback"
+    type: "dashed"
+  -
+    id: "link-25"
+    from:
+      node: "binding-apache2"
+    to:
+      node: "container-apache2"
+    label: "mapeo de puerto esperado"
+    type: "solid"
+  -
+    id: "link-26"
+    from:
+      node: "docker"
+    to:
+      node: "container-apache3"
+    label: "alojamiento en Docker"
+    type: "dashed"
+  -
+    id: "link-27"
+    from:
+      node: "docker-bridge"
+    to:
+      node: "container-apache3"
+    label: "conexión bridge esperada"
+    type: "solid"
+  -
+    id: "link-28"
+    from:
+      node: "nginx"
+    to:
+      node: "binding-apache3"
+    label: "proxy_pass 127.0.0.1:8083; comunicación configurada"
+    type: "dashed"
+  -
+    id: "link-29"
+    from:
+      node: "interface-lo"
+    to:
+      node: "binding-apache3"
+    label: "publicación configurada sobre loopback"
+    type: "dashed"
+  -
+    id: "link-30"
+    from:
+      node: "binding-apache3"
+    to:
+      node: "container-apache3"
+    label: "mapeo de puerto esperado"
+    type: "solid"

@@ -1,0 +1,517 @@
+{
+  "schemaVersion": "rcd.topology/v1",
+  "maturityLevel": 2,
+  "generatedAt": "2026-12-09T02:18:33.813Z",
+  "dataKind": "fixture",
+  "sources": [
+    {
+      "kind": "versioned-config",
+      "path": "../../configuracion/servidor/docker/compose.yaml",
+      "sha256": "ac66cecc72e0a96239b9e3dfc58eaf4e27e8bff4aa362b31d73820f8e37acfca"
+    },
+    {
+      "kind": "versioned-config",
+      "path": "../../configuracion/servidor/nginx/rcd-http.conf",
+      "sha256": "8a571ec0f4eb310998002e75b306676db75000cfe439586ba33fed56fc149289"
+    },
+    {
+      "kind": "versioned-config",
+      "path": "../../configuracion/seguridad/netplan/00-installer-config.yaml",
+      "sha256": "fadfe12dbac4e7973d8b838a00241f8fcc0effd4cf4d782cedd8bc193094c24d"
+    },
+    {
+      "kind": "manual-evidence",
+      "path": "../../evidencias/topologia/60-descubrimiento-interfaces-y-rutas.png",
+      "sha256": "27e4993c381d4701512600c18357a24fa96ac9a18428a6dc07c3ae3cb3814a2b",
+      "observedAt": null
+    },
+    {
+      "kind": "manual-evidence",
+      "path": "../../evidencias/topologia/61-descubrimiento-red-interna-docker.png",
+      "sha256": "a213ea8a5705b9614d005f262bce563205a535cfe095fd1355f41557b83bc088",
+      "observedAt": null
+    },
+    {
+      "kind": "fixture",
+      "platform": "ubuntu",
+      "collector": "fixture-sintetico-no-ejecutado",
+      "observedAt": "2000-01-01T00:00:00Z"
+    },
+    {
+      "kind": "fixture",
+      "platform": "windows",
+      "collector": "fixture-sintetico-no-ejecutado",
+      "observedAt": "2000-01-01T00:00:00Z"
+    }
+  ],
+  "expected": {
+    "schemaVersion": "rcd.expected/v1",
+    "project": "rcd-http",
+    "ubuntu": {
+      "hostOnlyAddress": "192.168.56.10",
+      "hostOnlyPrefixLength": 24,
+      "natInterface": "enp0s3",
+      "hostOnlyInterface": "enp0s8",
+      "loopbackInterface": "lo"
+    },
+    "windows": {
+      "hostOnlyAddress": "192.168.56.1"
+    },
+    "docker": {
+      "network": "rcd-http_default",
+      "driver": "bridge",
+      "services": [
+        {
+          "service": "apache1",
+          "containerName": "rcd-http-apache1-1",
+          "image": "httpd:2.4.71",
+          "listenAddress": "127.0.0.1",
+          "hostPort": 8081,
+          "containerPort": 80
+        },
+        {
+          "service": "apache2",
+          "containerName": "rcd-http-apache2-1",
+          "image": "httpd:2.4.71",
+          "listenAddress": "127.0.0.1",
+          "hostPort": 8082,
+          "containerPort": 80
+        },
+        {
+          "service": "apache3",
+          "containerName": "rcd-http-apache3-1",
+          "image": "httpd:2.4.71",
+          "listenAddress": "127.0.0.1",
+          "hostPort": 8083,
+          "containerPort": 80
+        }
+      ]
+    },
+    "services": {
+      "nginx": {
+        "tcpPorts": [
+          80,
+          443
+        ]
+      },
+      "docker": {
+        "tcpPorts": []
+      },
+      "ssh": {
+        "tcpPorts": [
+          22
+        ]
+      },
+      "ufw": {
+        "tcpPorts": []
+      }
+    },
+    "sources": [
+      {
+        "kind": "versioned-config",
+        "path": "../../configuracion/servidor/docker/compose.yaml",
+        "sha256": "ac66cecc72e0a96239b9e3dfc58eaf4e27e8bff4aa362b31d73820f8e37acfca"
+      },
+      {
+        "kind": "versioned-config",
+        "path": "../../configuracion/servidor/nginx/rcd-http.conf",
+        "sha256": "8a571ec0f4eb310998002e75b306676db75000cfe439586ba33fed56fc149289"
+      },
+      {
+        "kind": "versioned-config",
+        "path": "../../configuracion/seguridad/netplan/00-installer-config.yaml",
+        "sha256": "fadfe12dbac4e7973d8b838a00241f8fcc0effd4cf4d782cedd8bc193094c24d"
+      },
+      {
+        "kind": "manual-evidence",
+        "path": "../../evidencias/topologia/60-descubrimiento-interfaces-y-rutas.png",
+        "sha256": "27e4993c381d4701512600c18357a24fa96ac9a18428a6dc07c3ae3cb3814a2b",
+        "observedAt": null
+      },
+      {
+        "kind": "manual-evidence",
+        "path": "../../evidencias/topologia/61-descubrimiento-red-interna-docker.png",
+        "sha256": "a213ea8a5705b9614d005f262bce563205a535cfe095fd1355f41557b83bc088",
+        "observedAt": null
+      }
+    ]
+  },
+  "observed": {
+    "ubuntu": {
+      "observedAt": "2000-01-01T00:00:00Z",
+      "statuses": {
+        "interfaces": {
+          "status": "ok",
+          "observedAt": "2000-01-01T00:00:00Z",
+          "command": [
+            "ip",
+            "-j",
+            "addr"
+          ]
+        },
+        "routes": {
+          "status": "ok",
+          "observedAt": "2000-01-01T00:00:00Z",
+          "command": [
+            "ip",
+            "-j",
+            "route"
+          ]
+        },
+        "dockerNetwork": {
+          "status": "ok",
+          "observedAt": "2000-01-01T00:00:00Z",
+          "command": [
+            "docker",
+            "--host",
+            "unix:///var/run/docker.sock",
+            "network",
+            "inspect",
+            "--format",
+            "PROYECCION_PERMITIDA",
+            "rcd-http_default"
+          ]
+        },
+        "containers": {
+          "status": "ok",
+          "observedAt": "2000-01-01T00:00:00Z",
+          "command": [
+            "docker",
+            "--host",
+            "unix:///var/run/docker.sock",
+            "container",
+            "inspect",
+            "--format",
+            "PROYECCION_PERMITIDA"
+          ]
+        },
+        "listeners": {
+          "status": "ok",
+          "observedAt": "2000-01-01T00:00:00Z",
+          "command": [
+            "ss",
+            "-H",
+            "-ltn"
+          ]
+        },
+        "services": {
+          "status": "ok",
+          "observedAt": "2000-01-01T00:00:00Z",
+          "command": [
+            "systemctl",
+            "show",
+            "--property=ActiveState",
+            "--value"
+          ]
+        },
+        "ufw": {
+          "status": "ok",
+          "observedAt": "2000-01-01T00:00:00Z",
+          "command": [
+            "ufw",
+            "status",
+            "numbered"
+          ]
+        }
+      },
+      "interfaces": [
+        {
+          "name": "lo",
+          "index": 1,
+          "state": "UP",
+          "addresses": [
+            {
+              "family": "inet",
+              "address": "127.0.0.1",
+              "prefixLength": 8
+            }
+          ]
+        },
+        {
+          "name": "enp0s3",
+          "index": 2,
+          "state": "UP",
+          "addresses": [
+            {
+              "family": "inet",
+              "address": "10.0.2.15",
+              "prefixLength": 24
+            }
+          ]
+        },
+        {
+          "name": "enp0s8",
+          "index": 3,
+          "state": "UP",
+          "addresses": [
+            {
+              "family": "inet",
+              "address": "192.168.56.10",
+              "prefixLength": 24
+            }
+          ]
+        },
+        {
+          "name": "docker0",
+          "index": 4,
+          "state": "DOWN",
+          "addresses": [
+            {
+              "family": "inet",
+              "address": "172.17.0.1",
+              "prefixLength": 16
+            }
+          ]
+        },
+        {
+          "name": "br-fixture",
+          "index": 5,
+          "state": "UP",
+          "addresses": [
+            {
+              "family": "inet",
+              "address": "172.18.0.1",
+              "prefixLength": 16
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "destination": "default",
+          "gateway": "10.0.2.2",
+          "interface": "enp0s3",
+          "source": "10.0.2.15",
+          "metric": null,
+          "flags": []
+        },
+        {
+          "destination": "172.18.0.0/16",
+          "gateway": null,
+          "interface": "br-fixture",
+          "source": null,
+          "metric": null,
+          "flags": []
+        },
+        {
+          "destination": "192.168.56.0/24",
+          "gateway": null,
+          "interface": "enp0s8",
+          "source": null,
+          "metric": null,
+          "flags": []
+        }
+      ],
+      "network": {
+        "id": "fixture-network",
+        "name": "rcd-http_default",
+        "driver": "bridge",
+        "subnets": [
+          {
+            "cidr": "172.18.0.0/16",
+            "gateway": "172.18.0.1"
+          }
+        ],
+        "endpoints": [
+          {
+            "containerId": "fixture-id-1",
+            "name": "rcd-http-apache1-1",
+            "ipv4": "172.18.0.31/16",
+            "ipv6": null
+          },
+          {
+            "containerId": "fixture-id-2",
+            "name": "rcd-http-apache2-1",
+            "ipv4": "172.18.0.42/16",
+            "ipv6": null
+          },
+          {
+            "containerId": "fixture-id-3",
+            "name": "rcd-http-apache3-1",
+            "ipv4": "172.18.0.53/16",
+            "ipv6": null
+          }
+        ]
+      },
+      "containers": [
+        {
+          "id": "fixture-id-1",
+          "name": "rcd-http-apache1-1",
+          "image": "httpd:2.4.71",
+          "status": "running",
+          "project": "rcd-http",
+          "service": "apache1",
+          "addresses": [
+            {
+              "address": "172.18.0.31",
+              "prefixLength": 16,
+              "family": "inet"
+            }
+          ],
+          "publishedPorts": [
+            {
+              "listenAddress": "127.0.0.1",
+              "hostPort": 8081,
+              "containerPort": 80,
+              "protocol": "tcp"
+            }
+          ]
+        },
+        {
+          "id": "fixture-id-2",
+          "name": "rcd-http-apache2-1",
+          "image": "httpd:2.4.71",
+          "status": "running",
+          "project": "rcd-http",
+          "service": "apache2",
+          "addresses": [
+            {
+              "address": "172.18.0.42",
+              "prefixLength": 16,
+              "family": "inet"
+            }
+          ],
+          "publishedPorts": [
+            {
+              "listenAddress": "127.0.0.1",
+              "hostPort": 8082,
+              "containerPort": 80,
+              "protocol": "tcp"
+            }
+          ]
+        },
+        {
+          "id": "fixture-id-3",
+          "name": "rcd-http-apache3-1",
+          "image": "httpd:2.4.71",
+          "status": "running",
+          "project": "rcd-http",
+          "service": "apache3",
+          "addresses": [
+            {
+              "address": "172.18.0.53",
+              "prefixLength": 16,
+              "family": "inet"
+            }
+          ],
+          "publishedPorts": [
+            {
+              "listenAddress": "127.0.0.1",
+              "hostPort": 8083,
+              "containerPort": 80,
+              "protocol": "tcp"
+            }
+          ]
+        }
+      ],
+      "listeners": [
+        {
+          "address": "127.0.0.1",
+          "port": 8081
+        },
+        {
+          "address": "127.0.0.1",
+          "port": 8082
+        },
+        {
+          "address": "127.0.0.1",
+          "port": 8083
+        },
+        {
+          "address": "0.0.0.0",
+          "port": 22
+        },
+        {
+          "address": "0.0.0.0",
+          "port": 80
+        },
+        {
+          "address": "0.0.0.0",
+          "port": 443
+        }
+      ],
+      "services": {
+        "nginx": "active",
+        "docker": "active",
+        "ssh": "active",
+        "ufw": "active"
+      },
+      "firewall": {
+        "status": "active",
+        "rules": [
+          {
+            "number": 1,
+            "to": "22/tcp on enp0s8",
+            "action": "ALLOW IN",
+            "from": "192.168.56.1"
+          },
+          {
+            "number": 2,
+            "to": "80/tcp on enp0s8",
+            "action": "ALLOW IN",
+            "from": "192.168.56.0/24"
+          },
+          {
+            "number": 3,
+            "to": "443/tcp on enp0s8",
+            "action": "ALLOW IN",
+            "from": "192.168.56.0/24"
+          }
+        ]
+      }
+    },
+    "windows": {
+      "observedAt": "2000-01-01T00:00:00Z",
+      "statuses": {
+        "adapters": {
+          "status": "ok",
+          "observedAt": "2000-01-01T00:00:00Z",
+          "command": [
+            "Get-NetIPAddress"
+          ]
+        },
+        "virtualbox": {
+          "status": "ok",
+          "observedAt": "2000-01-01T00:00:00Z",
+          "command": [
+            "VBoxManage",
+            "showvminfo",
+            "VM-RCD-PRUEBA",
+            "--machinereadable"
+          ]
+        }
+      },
+      "adapters": [
+        {
+          "name": "Host-Only de prueba",
+          "interfaceIndex": 7,
+          "status": "Up",
+          "addresses": [
+            {
+              "address": "192.168.56.1",
+              "prefixLength": 24
+            }
+          ]
+        }
+      ],
+      "virtualbox": {
+        "vmName": "VM-RCD-PRUEBA",
+        "nics": [
+          {
+            "slot": 1,
+            "mode": "nat"
+          },
+          {
+            "slot": 2,
+            "mode": "hostonly",
+            "hostOnlyAdapter": "Host-Only de prueba"
+          }
+        ]
+      }
+    }
+  },
+  "warnings": [
+    "DATOS DE PRUEBA: ninguna observación de este modelo acredita el servidor real."
+  ],
+  "extensions": {}
+}

@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "rcd.topology/v1",
+  "maturityLevel": 2,
+  "generatedAt": "2026-12-09T02:07:45.776Z",
+  "dataKind": "expected-only",
+  "sources": [
+    {
+      "kind": "versioned-config",
+      "path": "../../configuracion/servidor/docker/compose.yaml",
+      "sha256": "ac66cecc72e0a96239b9e3dfc58eaf4e27e8bff4aa362b31d73820f8e37acfca"
+    },
+    {
+      "kind": "versioned-config",
+      "path": "../../configuracion/servidor/nginx/rcd-http.conf",
+      "sha256": "8a571ec0f4eb310998002e75b306676db75000cfe439586ba33fed56fc149289"
+    },
+    {
+      "kind": "versioned-config",
+      "path": "../../configuracion/seguridad/netplan/00-installer-config.yaml",
+      "sha256": "fadfe12dbac4e7973d8b838a00241f8fcc0effd4cf4d782cedd8bc193094c24d"
+    },
+    {
+      "kind": "manual-evidence",
+      "path": "../../evidencias/topologia/60-descubrimiento-interfaces-y-rutas.png",
+      "sha256": "27e4993c381d4701512600c18357a24fa96ac9a18428a6dc07c3ae3cb3814a2b",
+      "observedAt": null
+    },
+    {
+      "kind": "manual-evidence",
+      "path": "../../evidencias/topologia/61-descubrimiento-red-interna-docker.png",
+      "sha256": "a213ea8a5705b9614d005f262bce563205a535cfe095fd1355f41557b83bc088",
+      "observedAt": null
+    }
+  ],
+  "expected": {
+    "schemaVersion": "rcd.expected/v1",
+    "project": "rcd-http",
+    "ubuntu": {
+      "hostOnlyAddress": "192.168.56.10",
+      "hostOnlyPrefixLength": 24,
+      "natInterface": "enp0s3",
+      "hostOnlyInterface": "enp0s8",
+      "loopbackInterface": "lo"
+    },
+    "windows": {
+      "hostOnlyAddress": "192.168.56.1"
+    },
+    "docker": {
+      "network": "rcd-http_default",
+      "driver": "bridge",
+      "services": [
+        {
+          "service": "apache1",
+          "containerName": "rcd-http-apache1-1",
+          "image": "httpd:2.4.71",
+          "listenAddress": "127.0.0.1",
+          "hostPort": 8081,
+          "containerPort": 80
+        },
+        {
+          "service": "apache2",
+          "containerName": "rcd-http-apache2-1",
+          "image": "httpd:2.4.71",
+          "listenAddress": "127.0.0.1",
+          "hostPort": 8082,
+          "containerPort": 80
+        },
+        {
+          "service": "apache3",
+          "containerName": "rcd-http-apache3-1",
+          "image": "httpd:2.4.71",
+          "listenAddress": "127.0.0.1",
+          "hostPort": 8083,
+          "containerPort": 80
+        }
+      ]
+    },
+    "services": {
+      "nginx": {
+        "tcpPorts": [
+          80,
+          443
+        ]
+      },
+      "docker": {
+        "tcpPorts": []
+      },
+      "ssh": {
+        "tcpPorts": [
+          22
+        ]
+      },
+      "ufw": {
+        "tcpPorts": []
+      }
+    },
+    "sources": [
+      {
+        "kind": "versioned-config",
+        "path": "../../configuracion/servidor/docker/compose.yaml",
+        "sha256": "ac66cecc72e0a96239b9e3dfc58eaf4e27e8bff4aa362b31d73820f8e37acfca"
+      },
+      {
+        "kind": "versioned-config",
+        "path": "../../configuracion/servidor/nginx/rcd-http.conf",
+        "sha256": "8a571ec0f4eb310998002e75b306676db75000cfe439586ba33fed56fc149289"
+      },
+      {
+        "kind": "versioned-config",
+        "path": "../../configuracion/seguridad/netplan/00-installer-config.yaml",
+        "sha256": "fadfe12dbac4e7973d8b838a00241f8fcc0effd4cf4d782cedd8bc193094c24d"
+      },
+      {
+        "kind": "manual-evidence",
+        "path": "../../evidencias/topologia/60-descubrimiento-interfaces-y-rutas.png",
+        "sha256": "27e4993c381d4701512600c18357a24fa96ac9a18428a6dc07c3ae3cb3814a2b",
+        "observedAt": null
+      },
+      {
+        "kind": "manual-evidence",
+        "path": "../../evidencias/topologia/61-descubrimiento-red-interna-docker.png",
+        "sha256": "a213ea8a5705b9614d005f262bce563205a535cfe095fd1355f41557b83bc088",
+        "observedAt": null
+      }
+    ]
+  },
+  "observed": {
+    "ubuntu": null,
+    "windows": null
+  },
+  "warnings": [
+    "ubuntu: sin recolección; la configuración no acredita estado activo.",
+    "windows: sin recolección; la configuración no acredita estado activo."
+  ],
+  "extensions": {}
+}
